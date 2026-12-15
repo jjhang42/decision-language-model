@@ -33,19 +33,19 @@ test('keeps quality denominators and incomplete requests visible',async({page})=
  await expect(page.locator('.result-highlight')).toContainText('32.31%');
 });
 test('explores exact threshold grid, zero coverage and restores measured preset',async({page})=>{
- await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
+ await explorer(page);await page.getByRole('tab',{name:'임계값 탐색',exact:false}).click();
  await expect(page.getByTestId('threshold-latency')).toContainText('고정 정책의 실제 지연');
- await page.getByRole('combobox',{name:'Yes (A) 문턱 값 선택',exact:true}).selectOption('12');
- await page.getByRole('combobox',{name:'No (B) 문턱 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'Yes (A) 임계값 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'No (B) 임계값 값 선택',exact:true}).selectOption('12');
  await expect(page.locator('.curve-summary')).toContainText('0.00%');
  await expect(page.locator('.curve-summary')).toContainText('반환 문항 없음');
- await expect(page.getByTestId('threshold-latency')).toContainText('해당 문턱 실측 없음');
+ await expect(page.getByTestId('threshold-latency')).toContainText('해당 임계값 실측 없음');
  await page.getByRole('button',{name:'실험 정책으로 복원',exact:true}).click();
  await expect(page.locator('.curve-summary')).toContainText('45.20%');
  await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
  await expect(page.locator('.curve-summary')).toContainText('80.50%');
- await page.getByRole('button',{name:'M · 공통 문턱',exact:true}).click();
- await expect(page.getByRole('slider',{name:'A/B 공통 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.975');
+ await page.getByRole('button',{name:'M · 공통 임계값',exact:true}).click();
+ await expect(page.getByRole('slider',{name:'A/B 공통 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.975');
 });
 test('selects real cases and explains an incomplete output',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'저장 사례',exact:false}).click();
@@ -87,10 +87,10 @@ test('retains paper and fallback results without JavaScript',async({browser})=>{
  await context.close();
 });
 test('selects an observed graph point and shares the matching state',async({page})=>{
- await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
+ await explorer(page);await page.getByRole('tab',{name:'임계값 탐색',exact:false}).click();
  await page.locator('.recharts-scatter-symbol').first().click();
- await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.55');
- await expect(page.getByRole('slider',{name:'No (B) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.55');
+ await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.55');
+ await expect(page.getByRole('slider',{name:'No (B) 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.55');
  await page.getByRole('combobox',{name:'곡선 오류 지표',exact:true}).selectOption('gold_risk');
  await page.getByRole('button',{name:'현재 보기 공유',exact:false}).click();
  await expect(page.locator('.explorer-status')).toContainText(/복사|링크/);
@@ -99,19 +99,19 @@ test('selects an observed graph point and shares the matching state',async({page
 });
 test('supports enlarged text without document overflow',async({page})=>{
  await page.addStyleTag({content:'html{font-size:200% !important}'});
- await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
- await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toBeVisible();
+ await explorer(page);await page.getByRole('tab',{name:'임계값 탐색',exact:false}).click();
+ await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 test('restores explorer after refreshing below an expanded introduction',async({page})=>{
  await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();
  await explorer(page);await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
- await page.getByRole('tab',{name:/문턱 탐색/}).click();
- await page.getByRole('combobox',{name:'Yes (A) 문턱 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('tab',{name:/임계값 탐색/}).click();
+ await page.getByRole('combobox',{name:'Yes (A) 임계값 값 선택',exact:true}).selectOption('12');
  await page.reload();
- await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toBeVisible({timeout:8000});
- await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.999');
+ await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toBeVisible({timeout:8000});
+ await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.999');
  await expect(page.getByRole('button',{name:'GPT-OSS 20B',exact:true})).toHaveAttribute('aria-pressed','true');
 });
 
@@ -123,7 +123,7 @@ test('keeps light and dark appearances readable across every explorer panel',asy
   expect(hero.violations).toEqual([]);
   await explorer(page);
   expect(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(colorScheme==='dark'?'rgb(17, 17, 19)':'rgb(255, 255, 255)');
-  for(const name of ['작동 방식','지연·품질 비교','문턱 탐색','저장 사례']){
+  for(const name of ['작동 방식','지연·품질 비교','임계값 탐색','저장 사례']){
    await page.getByRole('tab',{name,exact:true}).click();
    await expect(page.locator('.tab-panel[data-state="active"] h3')).toBeVisible();
    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
@@ -134,13 +134,13 @@ test('keeps light and dark appearances readable across every explorer panel',asy
 });
 
 test('keeps primary touch controls large and theme changes preserve selection',async({page})=>{
- await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:true}).click();
- await page.getByRole('combobox',{name:'Yes (A) 문턱 값 선택',exact:true}).selectOption('12');
+ await explorer(page);await page.getByRole('tab',{name:'임계값 탐색',exact:true}).click();
+ await page.getByRole('combobox',{name:'Yes (A) 임계값 값 선택',exact:true}).selectOption('12');
  await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
- await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.999');
+ await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.999');
  await page.emulateMedia({colorScheme:'light'});
  for(const control of await page.locator('.model-switch button,.explorer-tabs button,.threshold-controls select,.threshold-controls input').all()){
   expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
  }
- await expect(page.getByRole('tab',{name:'문턱 탐색',exact:true})).toHaveAttribute('data-state','active');
+ await expect(page.getByRole('tab',{name:'임계값 탐색',exact:true})).toHaveAttribute('data-state','active');
 });

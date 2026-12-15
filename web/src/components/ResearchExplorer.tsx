@@ -9,7 +9,7 @@ import type { Cases, ExplorerState, Sample, View } from '../lib/research-types';
 const ResultsPanel = lazy(() => import('./explorer/ResultsPanel'));
 const ThresholdExplorer = lazy(() => import('./explorer/ThresholdExplorer'));
 const CaseViewer = lazy(() => import('./explorer/CaseViewer'));
-const views: [View,string][] = [['flow','작동 방식'],['results','지연·품질 비교'],['thresholds','문턱 탐색'],['cases','저장 사례']];
+const views: [View,string][] = [['flow','작동 방식'],['results','지연·품질 비교'],['thresholds','임계값 탐색'],['cases','저장 사례']];
 
 export default function ResearchExplorer() {
   const [state,setState]=useState<ExplorerState>(initialState);
