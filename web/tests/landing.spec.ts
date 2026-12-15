@@ -51,7 +51,7 @@ test('selects real cases and explains an incomplete output',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'저장 사례',exact:false}).click();
  await page.getByRole('button',{name:/sp-0799/}).click();
  await expect(page.locator('.json-output')).toContainText('미완료 · JSON 미반환');
- await page.getByRole('button',{name:'처리 경로에서 비교',exact:false}).click();
+ await page.getByRole('button',{name:'처리 경로 보기',exact:false}).click();
  await expect(page.getByRole('tab',{name:'작동 방식',exact:false})).toHaveAttribute('data-state','active');
  await expect(page.locator('.sample-note')).toContainText('sp-0799');
 });
