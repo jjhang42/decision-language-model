@@ -28,8 +28,8 @@ export default function ThresholdExplorer({state,update}:Props){
   const family=(value:Family)=>{const q=value==='M'?{A:common[state.model],B:common[state.model]}:presets[state.model];update({family:value,thresholdA:q.A,thresholdB:q.B});};
   const setThreshold=(label:'A'|'B',index:number)=>{const value=thresholds[index];update(state.family==='M'?{thresholdA:value,thresholdB:value}:label==='A'?{thresholdA:value}:{thresholdB:value});};
   return <div>
-    <div className="panel-heading"><div><p className="eyebrow">THRESHOLD EXPLORER</p><h3>문턱별 반환율 및 오류율</h3></div><span className={`badge ${fixed?'':'exploratory'}`}>{fixed?'고정 정책 D · 실측':'저장 데이터 탐색'}</span></div>
-    <p className="panel-lead">문턱을 바꾸어 즉시 반환율과 오류율의 관계를 살펴보세요. 실제 기록된 조합만 선택하며, 새 모델 추론은 수행하지 않습니다.</p>
+    <div className="panel-heading"><h3>문턱별 반환율 및 오류율</h3></div>
+    <p className="panel-lead">기록된 문턱 조합에서 즉시 반환율과 오류율을 비교합니다.</p>
     <div className="control-row"><div className="segmented" role="group" aria-label="문턱 정책 유형"><button aria-pressed={state.family==='M'} onClick={()=>family('M')}>M · 공통 문턱</button><button aria-pressed={state.family==='D'} onClick={()=>family('D')}>D · 라벨별 문턱</button></div><button className="quiet-button" onClick={()=>{update({family:'D',thresholdA:presets[state.model].A,thresholdB:presets[state.model].B});}}>실험 정책으로 복원</button></div>
     <div className="threshold-controls">{(state.family==='M'?['A']:['A','B']).map(raw=>{
       const label=raw as 'A'|'B';const value=label==='A'?state.thresholdA:state.thresholdB;const name=state.family==='M'?'A/B 공통':label==='A'?'Yes (A)':'No (B)';

@@ -13,7 +13,7 @@ export default function FlowPlayer({state,update,playing,setPlaying,sample}:Prop
   ];
   const p=policy[state.model];
   return <div>
-    <div className="panel-heading"><div><p className="eyebrow">HOW IT WORKS</p><h3>후보 판독 및 선택적 생성</h3></div><span className="badge">{sample?`${sample.id} · 저장 사례`:'설명용 경로'}</span></div>
+    <div className="panel-heading"><h3>후보 판독 및 선택적 생성</h3></div>
     <div className="control-row"><div className="segmented" role="group" aria-label="설명할 반환 경로">
       <button aria-pressed={!fallback} onClick={()=>update({route:'immediate',step:0,caseId:''})}>즉시 반환</button>
       <button aria-pressed={fallback} onClick={()=>update({route:'fallback',step:0,caseId:''})}>일반 생성 전환</button>

@@ -101,6 +101,5 @@ export default function ResearchExplorer() {
         </div>
       </Tabs.Root>
       <div className="explorer-status" aria-live="polite">{shareStatus}{shareLink&&shareStatus.includes('아래')&&<input aria-label="현재 보기 링크" readOnly value={shareLink} onFocus={e=>e.currentTarget.select()} />}</div>
-      <div className="explorer-foot"><span className="status-dot" aria-hidden="true" />저장된 실험 데이터 탐색 · 새로운 GPU 추론을 실행하지 않습니다.</div>
     </div>;
 }

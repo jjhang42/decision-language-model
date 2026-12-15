@@ -7,8 +7,8 @@ export default function CaseViewer({model,selectedId,samples,loading,error,retry
   if(loading||!sample)return <p className="loading" role="status">저장 사례를 불러오는 중입니다…</p>;
   const f=sample.factors;const values=[['현재 / 이전 금액',`${f.current} / ${f.prior}`],['승인 한도',String(f.amount_limit)],['경과 / 허용 시간',`${f.wait} / ${f.wait_limit}`],['예외 승인',f.approved?'있음':'없음'],['차단',f.blocked?'있음':'없음']];
   return <div>
-    <div className="panel-heading"><div><p className="eyebrow">CASE STUDIES</p><h3>판정 불일치 및 전환 사례</h3></div><span className="badge">저장된 실험 기록</span></div>
-    <p className="panel-lead">실제 관측된 불일치·전환·미완료 사례입니다. 사례를 바꾸어도 새 모델 추론은 실행되지 않습니다.</p>
+    <div className="panel-heading"><h3>판정 불일치 및 전환 사례</h3></div>
+    <p className="panel-lead">실제 관측된 불일치·전환·미완료 사례입니다.</p>
     <div className="case-layout"><div className="case-list" role="group" aria-label="저장 사례 선택">{samples.map(row=><button key={row.id} aria-pressed={sample.id===row.id} onClick={()=>select(row.id)}><span>{row.id}</span><strong>{row.category}</strong><small>{row.stratum[1]==='distributed'?'분산':'직접'} 표현 · {labelText(row.gold)}</small></button>)}</div>
     <div className="case-detail"><div className="case-title"><h4>{sample.id}</h4><span>{sample.route==='immediate'?'즉시 반환':'일반 생성 전환'}{!sample.complete?' · 미완료':''}</span></div>
       <dl className="case-facts">{values.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
