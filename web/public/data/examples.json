@@ -1,0 +1,306 @@
+{
+  "qwen": [
+    {
+      "id": "sp-0042",
+      "category": "높은 점수의 오답",
+      "state": "current amount = 407. elapsed time = 56. earlier amount = 50. approved limit = 691. allowed time = 36. exception approved = true. blocked = false.",
+      "factors": {
+        "current": 407,
+        "prior": 50,
+        "amount_limit": 691,
+        "wait": 56,
+        "wait_limit": 36,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "no",
+        "direct"
+      ],
+      "gold": "B",
+      "fastLabel": "A",
+      "score": 0.8088333998327821,
+      "reference": "B",
+      "decision": "A",
+      "route": "immediate",
+      "complete": true
+    },
+    {
+      "id": "sp-0065",
+      "category": "일반 생성과 다른 판정",
+      "state": "Desk 1 reports approved limit = 508. Desk 2 reports blocked = false. Desk 3 reports allowed time = 51. Desk 1 reports current amount = 835. Desk 2 reports exception approved = true. Desk 3 reports earlier amount = 87. Desk 1 reports elapsed time = 22.",
+      "factors": {
+        "current": 835,
+        "prior": 87,
+        "amount_limit": 508,
+        "wait": 22,
+        "wait_limit": 51,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "distributed"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.6647839075342572,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    },
+    {
+      "id": "sp-0003",
+      "category": "일반 생성으로 전환",
+      "state": "current amount = 1060. elapsed time = 64. earlier amount = 51. approved limit = 408. allowed time = 74. exception approved = true. blocked = false.",
+      "factors": {
+        "current": 1060,
+        "prior": 51,
+        "amount_limit": 408,
+        "wait": 64,
+        "wait_limit": 74,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "direct"
+      ],
+      "gold": "A",
+      "fastLabel": "A",
+      "score": 0.536113210661053,
+      "reference": "A",
+      "decision": "A",
+      "route": "fallback",
+      "complete": true
+    },
+    {
+      "id": "sp-0027",
+      "category": "전환 후에도 남은 오답",
+      "state": "current amount = 1168. elapsed time = 96. earlier amount = 52. approved limit = 475. allowed time = 17. exception approved = true. blocked = false.",
+      "factors": {
+        "current": 1168,
+        "prior": 52,
+        "amount_limit": 475,
+        "wait": 96,
+        "wait_limit": 17,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "no",
+        "direct"
+      ],
+      "gold": "B",
+      "fastLabel": "B",
+      "score": 0.605855978333753,
+      "reference": "A",
+      "decision": "A",
+      "route": "fallback",
+      "complete": true
+    },
+    {
+      "id": "sp-0799",
+      "category": "미완료",
+      "state": "Desk 1 reports earlier amount = 145. Desk 2 reports elapsed time = 64. Desk 3 reports current amount = 1061. Desk 1 reports exception approved = false. Desk 2 reports blocked = false. Desk 3 reports allowed time = 86. Desk 1 reports approved limit = 343.",
+      "factors": {
+        "current": 1061,
+        "prior": 145,
+        "amount_limit": 343,
+        "wait": 64,
+        "wait_limit": 86,
+        "approved": false,
+        "blocked": false
+      },
+      "stratum": [
+        "no",
+        "distributed"
+      ],
+      "gold": "B",
+      "fastLabel": "B",
+      "score": 0.641203869316405,
+      "reference": null,
+      "decision": null,
+      "route": "fallback",
+      "complete": false
+    },
+    {
+      "id": "sp-0094",
+      "category": "높은 점수의 오답",
+      "state": "current amount = 76. elapsed time = 34. earlier amount = 79. approved limit = 543. allowed time = 41. exception approved = false. blocked = false.",
+      "factors": {
+        "current": 76,
+        "prior": 79,
+        "amount_limit": 543,
+        "wait": 34,
+        "wait_limit": 41,
+        "approved": false,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "direct"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.8312950386657786,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    }
+  ],
+  "gpt": [
+    {
+      "id": "sp-0050",
+      "category": "높은 점수의 오답",
+      "state": "Desk 1 reports elapsed time = 29. Desk 2 reports allowed time = 92. Desk 3 reports approved limit = 205. Desk 1 reports blocked = false. Desk 2 reports exception approved = true. Desk 3 reports earlier amount = 63. Desk 1 reports current amount = 594.",
+      "factors": {
+        "current": 594,
+        "prior": 63,
+        "amount_limit": 205,
+        "wait": 29,
+        "wait_limit": 92,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "distributed"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.9775909235583145,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    },
+    {
+      "id": "sp-0054",
+      "category": "일반 생성과 다른 판정",
+      "state": "Desk 1 reports elapsed time = 18. Desk 2 reports earlier amount = 32. Desk 3 reports exception approved = true. Desk 1 reports approved limit = 285. Desk 2 reports blocked = false. Desk 3 reports allowed time = 21. Desk 1 reports current amount = 734.",
+      "factors": {
+        "current": 734,
+        "prior": 32,
+        "amount_limit": 285,
+        "wait": 18,
+        "wait_limit": 21,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "distributed"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.9915166420737683,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    },
+    {
+      "id": "sp-0004",
+      "category": "일반 생성으로 전환",
+      "state": "Desk 1 reports elapsed time = 93. Desk 2 reports allowed time = 43. Desk 3 reports current amount = 1242. Desk 1 reports earlier amount = 54. Desk 2 reports blocked = false. Desk 3 reports approved limit = 717. Desk 1 reports exception approved = true.",
+      "factors": {
+        "current": 1242,
+        "prior": 54,
+        "amount_limit": 717,
+        "wait": 93,
+        "wait_limit": 43,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "no",
+        "distributed"
+      ],
+      "gold": "B",
+      "fastLabel": "B",
+      "score": 0.9309335032277363,
+      "reference": "B",
+      "decision": "B",
+      "route": "fallback",
+      "complete": true
+    },
+    {
+      "id": "sp-0065",
+      "category": "높은 점수의 오답",
+      "state": "Desk 1 reports approved limit = 508. Desk 2 reports blocked = false. Desk 3 reports allowed time = 51. Desk 1 reports current amount = 835. Desk 2 reports exception approved = true. Desk 3 reports earlier amount = 87. Desk 1 reports elapsed time = 22.",
+      "factors": {
+        "current": 835,
+        "prior": 87,
+        "amount_limit": 508,
+        "wait": 22,
+        "wait_limit": 51,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "distributed"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.9783626323584957,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    },
+    {
+      "id": "sp-0072",
+      "category": "높은 점수의 오답",
+      "state": "Desk 1 reports earlier amount = 147. Desk 2 reports exception approved = true. Desk 3 reports elapsed time = 93. Desk 1 reports approved limit = 526. Desk 2 reports current amount = 819. Desk 3 reports blocked = false. Desk 1 reports allowed time = 105.",
+      "factors": {
+        "current": 819,
+        "prior": 147,
+        "amount_limit": 526,
+        "wait": 93,
+        "wait_limit": 105,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "distributed"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.9773277312231436,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    },
+    {
+      "id": "sp-0086",
+      "category": "높은 점수의 오답",
+      "state": "Desk 1 reports earlier amount = 8. Desk 2 reports exception approved = true. Desk 3 reports blocked = false. Desk 1 reports current amount = 807. Desk 2 reports elapsed time = 31. Desk 3 reports approved limit = 741. Desk 1 reports allowed time = 104.",
+      "factors": {
+        "current": 807,
+        "prior": 8,
+        "amount_limit": 741,
+        "wait": 31,
+        "wait_limit": 104,
+        "approved": true,
+        "blocked": false
+      },
+      "stratum": [
+        "yes",
+        "distributed"
+      ],
+      "gold": "A",
+      "fastLabel": "B",
+      "score": 0.976849479053064,
+      "reference": "A",
+      "decision": "B",
+      "route": "immediate",
+      "complete": true
+    }
+  ]
+}

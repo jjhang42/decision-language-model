@@ -1,0 +1,3646 @@
+{
+  "qwen": [
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.55
+      },
+      "coverage": 0.878,
+      "O_risk": 0.19476082004555806,
+      "gold_risk": 0.1708428246013668
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.6
+      },
+      "coverage": 0.738,
+      "O_risk": 0.1585365853658537,
+      "gold_risk": 0.13143631436314362
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.65
+      },
+      "coverage": 0.626,
+      "O_risk": 0.12619808306709268,
+      "gold_risk": 0.10223642172523961
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.7
+      },
+      "coverage": 0.508,
+      "O_risk": 0.1082677165354331,
+      "gold_risk": 0.08661417322834641
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.75
+      },
+      "coverage": 0.427,
+      "O_risk": 0.09367681498829039,
+      "gold_risk": 0.07494145199063229
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.8
+      },
+      "coverage": 0.322,
+      "O_risk": 0.0714285714285714,
+      "gold_risk": 0.052795031055900665
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.85
+      },
+      "coverage": 0.226,
+      "O_risk": 0.02212389380530977,
+      "gold_risk": 0.017699115044247815
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.9
+      },
+      "coverage": 0.143,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.95
+      },
+      "coverage": 0.037,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.975
+      },
+      "coverage": 0.014,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.99
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.995
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.999
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.55
+      },
+      "coverage": 0.878,
+      "O_risk": 0.19476082004555806,
+      "gold_risk": 0.1708428246013668
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.6
+      },
+      "coverage": 0.825,
+      "O_risk": 0.17333333333333334,
+      "gold_risk": 0.14787878787878783
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.65
+      },
+      "coverage": 0.777,
+      "O_risk": 0.15444015444015446,
+      "gold_risk": 0.12998712998713002
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.7
+      },
+      "coverage": 0.733,
+      "O_risk": 0.14870395634379263,
+      "gold_risk": 0.12414733969986358
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.75
+      },
+      "coverage": 0.7,
+      "O_risk": 0.15000000000000002,
+      "gold_risk": 0.12428571428571433
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.8
+      },
+      "coverage": 0.647,
+      "O_risk": 0.15765069551777433,
+      "gold_risk": 0.12982998454404948
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.85
+      },
+      "coverage": 0.603,
+      "O_risk": 0.16749585406301826,
+      "gold_risk": 0.13764510779436157
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.9
+      },
+      "coverage": 0.557,
+      "O_risk": 0.18132854578096946,
+      "gold_risk": 0.14901256732495516
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.95
+      },
+      "coverage": 0.486,
+      "O_risk": 0.20781893004115226,
+      "gold_risk": 0.17078189300411528
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.975
+      },
+      "coverage": 0.463,
+      "O_risk": 0.21814254859611226,
+      "gold_risk": 0.17926565874730016
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.99
+      },
+      "coverage": 0.449,
+      "O_risk": 0.22494432071269488,
+      "gold_risk": 0.18485523385300673
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.995
+      },
+      "coverage": 0.449,
+      "O_risk": 0.22494432071269488,
+      "gold_risk": 0.18485523385300673
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.999
+      },
+      "coverage": 0.449,
+      "O_risk": 0.22494432071269488,
+      "gold_risk": 0.18485523385300673
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.55
+      },
+      "coverage": 0.791,
+      "O_risk": 0.18331226295828063,
+      "gold_risk": 0.1580278128950695
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.6
+      },
+      "coverage": 0.738,
+      "O_risk": 0.1585365853658537,
+      "gold_risk": 0.13143631436314362
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.65
+      },
+      "coverage": 0.69,
+      "O_risk": 0.13623188405797104,
+      "gold_risk": 0.11014492753623184
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.7
+      },
+      "coverage": 0.646,
+      "O_risk": 0.12848297213622295,
+      "gold_risk": 0.10216718266253866
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.75
+      },
+      "coverage": 0.613,
+      "O_risk": 0.12887438825448616,
+      "gold_risk": 0.10114192495921692
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.8
+      },
+      "coverage": 0.56,
+      "O_risk": 0.13571428571428568,
+      "gold_risk": 0.10535714285714282
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.85
+      },
+      "coverage": 0.516,
+      "O_risk": 0.14534883720930236,
+      "gold_risk": 0.11240310077519378
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.9
+      },
+      "coverage": 0.47,
+      "O_risk": 0.15957446808510634,
+      "gold_risk": 0.12340425531914889
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.95
+      },
+      "coverage": 0.399,
+      "O_risk": 0.18796992481203012,
+      "gold_risk": 0.14536340852130325
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.975
+      },
+      "coverage": 0.376,
+      "O_risk": 0.19946808510638303,
+      "gold_risk": 0.1542553191489362
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.99
+      },
+      "coverage": 0.362,
+      "O_risk": 0.20718232044198892,
+      "gold_risk": 0.16022099447513816
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.995
+      },
+      "coverage": 0.362,
+      "O_risk": 0.20718232044198892,
+      "gold_risk": 0.16022099447513816
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.999
+      },
+      "coverage": 0.362,
+      "O_risk": 0.20718232044198892,
+      "gold_risk": 0.16022099447513816
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.55
+      },
+      "coverage": 0.727,
+      "O_risk": 0.17881705639614853,
+      "gold_risk": 0.15543328748280605
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.6
+      },
+      "coverage": 0.674,
+      "O_risk": 0.1513353115727003,
+      "gold_risk": 0.12611275964391688
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.65
+      },
+      "coverage": 0.626,
+      "O_risk": 0.12619808306709268,
+      "gold_risk": 0.10223642172523961
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.7
+      },
+      "coverage": 0.582,
+      "O_risk": 0.11683848797250862,
+      "gold_risk": 0.09278350515463918
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.75
+      },
+      "coverage": 0.549,
+      "O_risk": 0.1165755919854281,
+      "gold_risk": 0.09107468123861562
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.8
+      },
+      "coverage": 0.496,
+      "O_risk": 0.12298387096774188,
+      "gold_risk": 0.094758064516129
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.85
+      },
+      "coverage": 0.452,
+      "O_risk": 0.1327433628318584,
+      "gold_risk": 0.10176991150442483
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.9
+      },
+      "coverage": 0.406,
+      "O_risk": 0.14778325123152714,
+      "gold_risk": 0.11330049261083741
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.95
+      },
+      "coverage": 0.335,
+      "O_risk": 0.17910447761194026,
+      "gold_risk": 0.13731343283582087
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.975
+      },
+      "coverage": 0.312,
+      "O_risk": 0.1923076923076923,
+      "gold_risk": 0.14743589743589747
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.99
+      },
+      "coverage": 0.298,
+      "O_risk": 0.20134228187919467,
+      "gold_risk": 0.15436241610738255
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.995
+      },
+      "coverage": 0.298,
+      "O_risk": 0.20134228187919467,
+      "gold_risk": 0.15436241610738255
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.999
+      },
+      "coverage": 0.298,
+      "O_risk": 0.20134228187919467,
+      "gold_risk": 0.15436241610738255
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.55
+      },
+      "coverage": 0.653,
+      "O_risk": 0.17917304747320062,
+      "gold_risk": 0.15773353751914243
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.6
+      },
+      "coverage": 0.6,
+      "O_risk": 0.14833333333333332,
+      "gold_risk": 0.125
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.65
+      },
+      "coverage": 0.552,
+      "O_risk": 0.11956521739130432,
+      "gold_risk": 0.09782608695652173
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.7
+      },
+      "coverage": 0.508,
+      "O_risk": 0.1082677165354331,
+      "gold_risk": 0.08661417322834641
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.75
+      },
+      "coverage": 0.475,
+      "O_risk": 0.10736842105263156,
+      "gold_risk": 0.08421052631578951
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.8
+      },
+      "coverage": 0.422,
+      "O_risk": 0.11374407582938384,
+      "gold_risk": 0.08767772511848337
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.85
+      },
+      "coverage": 0.378,
+      "O_risk": 0.1243386243386243,
+      "gold_risk": 0.09523809523809523
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.9
+      },
+      "coverage": 0.332,
+      "O_risk": 0.14156626506024095,
+      "gold_risk": 0.10843373493975905
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.95
+      },
+      "coverage": 0.261,
+      "O_risk": 0.1800766283524904,
+      "gold_risk": 0.13793103448275867
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.975
+      },
+      "coverage": 0.238,
+      "O_risk": 0.19747899159663862,
+      "gold_risk": 0.1512605042016807
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.99
+      },
+      "coverage": 0.224,
+      "O_risk": 0.2098214285714286,
+      "gold_risk": 0.1607142857142857
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.995
+      },
+      "coverage": 0.224,
+      "O_risk": 0.2098214285714286,
+      "gold_risk": 0.1607142857142857
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.999
+      },
+      "coverage": 0.224,
+      "O_risk": 0.2098214285714286,
+      "gold_risk": 0.1607142857142857
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.55
+      },
+      "coverage": 0.605,
+      "O_risk": 0.17520661157024797,
+      "gold_risk": 0.15702479338842978
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.6
+      },
+      "coverage": 0.552,
+      "O_risk": 0.14130434782608692,
+      "gold_risk": 0.12137681159420288
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.65
+      },
+      "coverage": 0.504,
+      "O_risk": 0.10912698412698407,
+      "gold_risk": 0.09126984126984128
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.7
+      },
+      "coverage": 0.46,
+      "O_risk": 0.09565217391304348,
+      "gold_risk": 0.07826086956521738
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.75
+      },
+      "coverage": 0.427,
+      "O_risk": 0.09367681498829039,
+      "gold_risk": 0.07494145199063229
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.8
+      },
+      "coverage": 0.374,
+      "O_risk": 0.09893048128342241,
+      "gold_risk": 0.07754010695187163
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.85
+      },
+      "coverage": 0.33,
+      "O_risk": 0.10909090909090913,
+      "gold_risk": 0.08484848484848484
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.9
+      },
+      "coverage": 0.284,
+      "O_risk": 0.12676056338028174,
+      "gold_risk": 0.09859154929577463
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.95
+      },
+      "coverage": 0.213,
+      "O_risk": 0.16901408450704225,
+      "gold_risk": 0.13145539906103287
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.975
+      },
+      "coverage": 0.19,
+      "O_risk": 0.18947368421052635,
+      "gold_risk": 0.1473684210526316
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.99
+      },
+      "coverage": 0.176,
+      "O_risk": 0.20454545454545459,
+      "gold_risk": 0.15909090909090906
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.995
+      },
+      "coverage": 0.176,
+      "O_risk": 0.20454545454545459,
+      "gold_risk": 0.15909090909090906
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.999
+      },
+      "coverage": 0.176,
+      "O_risk": 0.20454545454545459,
+      "gold_risk": 0.15909090909090906
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.55
+      },
+      "coverage": 0.553,
+      "O_risk": 0.16636528028933095,
+      "gold_risk": 0.15009041591320071
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.6
+      },
+      "coverage": 0.5,
+      "O_risk": 0.128,
+      "gold_risk": 0.10999999999999999
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.65
+      },
+      "coverage": 0.452,
+      "O_risk": 0.09070796460176989,
+      "gold_risk": 0.0752212389380531
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.7
+      },
+      "coverage": 0.408,
+      "O_risk": 0.07352941176470584,
+      "gold_risk": 0.05882352941176472
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.75
+      },
+      "coverage": 0.375,
+      "O_risk": 0.06933333333333336,
+      "gold_risk": 0.053333333333333344
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.8
+      },
+      "coverage": 0.322,
+      "O_risk": 0.0714285714285714,
+      "gold_risk": 0.052795031055900665
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.85
+      },
+      "coverage": 0.278,
+      "O_risk": 0.07913669064748197,
+      "gold_risk": 0.05755395683453235
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.9
+      },
+      "coverage": 0.232,
+      "O_risk": 0.09482758620689657,
+      "gold_risk": 0.06896551724137934
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.95
+      },
+      "coverage": 0.161,
+      "O_risk": 0.1366459627329193,
+      "gold_risk": 0.0993788819875776
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.975
+      },
+      "coverage": 0.138,
+      "O_risk": 0.1594202898550725,
+      "gold_risk": 0.1159420289855072
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.99
+      },
+      "coverage": 0.124,
+      "O_risk": 0.17741935483870963,
+      "gold_risk": 0.12903225806451613
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.995
+      },
+      "coverage": 0.124,
+      "O_risk": 0.17741935483870963,
+      "gold_risk": 0.12903225806451613
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.999
+      },
+      "coverage": 0.124,
+      "O_risk": 0.17741935483870963,
+      "gold_risk": 0.12903225806451613
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.55
+      },
+      "coverage": 0.501,
+      "O_risk": 0.14970059880239517,
+      "gold_risk": 0.14171656686626743
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.6
+      },
+      "coverage": 0.448,
+      "O_risk": 0.1049107142857143,
+      "gold_risk": 0.0959821428571429
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.65
+      },
+      "coverage": 0.4,
+      "O_risk": 0.06000000000000005,
+      "gold_risk": 0.05500000000000005
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.7
+      },
+      "coverage": 0.356,
+      "O_risk": 0.0365168539325843,
+      "gold_risk": 0.0337078651685393
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.75
+      },
+      "coverage": 0.323,
+      "O_risk": 0.02786377708978327,
+      "gold_risk": 0.024767801857585092
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.8
+      },
+      "coverage": 0.27,
+      "O_risk": 0.022222222222222254,
+      "gold_risk": 0.01851851851851849
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.85
+      },
+      "coverage": 0.226,
+      "O_risk": 0.02212389380530977,
+      "gold_risk": 0.017699115044247815
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.9
+      },
+      "coverage": 0.18,
+      "O_risk": 0.02777777777777779,
+      "gold_risk": 0.022222222222222254
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.95
+      },
+      "coverage": 0.109,
+      "O_risk": 0.04587155963302747,
+      "gold_risk": 0.03669724770642202
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.975
+      },
+      "coverage": 0.086,
+      "O_risk": 0.05813953488372092,
+      "gold_risk": 0.046511627906976716
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.99
+      },
+      "coverage": 0.072,
+      "O_risk": 0.06944444444444442,
+      "gold_risk": 0.05555555555555558
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.995
+      },
+      "coverage": 0.072,
+      "O_risk": 0.06944444444444442,
+      "gold_risk": 0.05555555555555558
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.999
+      },
+      "coverage": 0.072,
+      "O_risk": 0.06944444444444442,
+      "gold_risk": 0.05555555555555558
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.55
+      },
+      "coverage": 0.464,
+      "O_risk": 0.15086206896551724,
+      "gold_risk": 0.1443965517241379
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.6
+      },
+      "coverage": 0.411,
+      "O_risk": 0.1021897810218978,
+      "gold_risk": 0.0948905109489051
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.65
+      },
+      "coverage": 0.363,
+      "O_risk": 0.052341597796143224,
+      "gold_risk": 0.04958677685950408
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.7
+      },
+      "coverage": 0.319,
+      "O_risk": 0.025078369905956133,
+      "gold_risk": 0.025078369905956133
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.75
+      },
+      "coverage": 0.286,
+      "O_risk": 0.013986013986013957,
+      "gold_risk": 0.013986013986013957
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.8
+      },
+      "coverage": 0.233,
+      "O_risk": 0.0042918454935622075,
+      "gold_risk": 0.0042918454935622075
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.85
+      },
+      "coverage": 0.189,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.9
+      },
+      "coverage": 0.143,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.95
+      },
+      "coverage": 0.072,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.975
+      },
+      "coverage": 0.049,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.99
+      },
+      "coverage": 0.035,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.995
+      },
+      "coverage": 0.035,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.999
+      },
+      "coverage": 0.035,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.55
+      },
+      "coverage": 0.429,
+      "O_risk": 0.1631701631701632,
+      "gold_risk": 0.15617715617715622
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.6
+      },
+      "coverage": 0.376,
+      "O_risk": 0.11170212765957444,
+      "gold_risk": 0.10372340425531912
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.65
+      },
+      "coverage": 0.328,
+      "O_risk": 0.057926829268292734,
+      "gold_risk": 0.054878048780487854
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.7
+      },
+      "coverage": 0.284,
+      "O_risk": 0.028169014084507005,
+      "gold_risk": 0.028169014084507005
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.75
+      },
+      "coverage": 0.251,
+      "O_risk": 0.015936254980079667,
+      "gold_risk": 0.015936254980079667
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.8
+      },
+      "coverage": 0.198,
+      "O_risk": 0.005050505050505083,
+      "gold_risk": 0.005050505050505083
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.85
+      },
+      "coverage": 0.154,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.9
+      },
+      "coverage": 0.108,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.95
+      },
+      "coverage": 0.037,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.975
+      },
+      "coverage": 0.014,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.99
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.995
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.999
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.55
+      },
+      "coverage": 0.429,
+      "O_risk": 0.1631701631701632,
+      "gold_risk": 0.15617715617715622
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.6
+      },
+      "coverage": 0.376,
+      "O_risk": 0.11170212765957444,
+      "gold_risk": 0.10372340425531912
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.65
+      },
+      "coverage": 0.328,
+      "O_risk": 0.057926829268292734,
+      "gold_risk": 0.054878048780487854
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.7
+      },
+      "coverage": 0.284,
+      "O_risk": 0.028169014084507005,
+      "gold_risk": 0.028169014084507005
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.75
+      },
+      "coverage": 0.251,
+      "O_risk": 0.015936254980079667,
+      "gold_risk": 0.015936254980079667
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.8
+      },
+      "coverage": 0.198,
+      "O_risk": 0.005050505050505083,
+      "gold_risk": 0.005050505050505083
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.85
+      },
+      "coverage": 0.154,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.9
+      },
+      "coverage": 0.108,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.95
+      },
+      "coverage": 0.037,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.975
+      },
+      "coverage": 0.014,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.99
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.995
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.999
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.55
+      },
+      "coverage": 0.429,
+      "O_risk": 0.1631701631701632,
+      "gold_risk": 0.15617715617715622
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.6
+      },
+      "coverage": 0.376,
+      "O_risk": 0.11170212765957444,
+      "gold_risk": 0.10372340425531912
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.65
+      },
+      "coverage": 0.328,
+      "O_risk": 0.057926829268292734,
+      "gold_risk": 0.054878048780487854
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.7
+      },
+      "coverage": 0.284,
+      "O_risk": 0.028169014084507005,
+      "gold_risk": 0.028169014084507005
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.75
+      },
+      "coverage": 0.251,
+      "O_risk": 0.015936254980079667,
+      "gold_risk": 0.015936254980079667
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.8
+      },
+      "coverage": 0.198,
+      "O_risk": 0.005050505050505083,
+      "gold_risk": 0.005050505050505083
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.85
+      },
+      "coverage": 0.154,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.9
+      },
+      "coverage": 0.108,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.95
+      },
+      "coverage": 0.037,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.975
+      },
+      "coverage": 0.014,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.99
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.995
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.999
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.55
+      },
+      "coverage": 0.429,
+      "O_risk": 0.1631701631701632,
+      "gold_risk": 0.15617715617715622
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.6
+      },
+      "coverage": 0.376,
+      "O_risk": 0.11170212765957444,
+      "gold_risk": 0.10372340425531912
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.65
+      },
+      "coverage": 0.328,
+      "O_risk": 0.057926829268292734,
+      "gold_risk": 0.054878048780487854
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.7
+      },
+      "coverage": 0.284,
+      "O_risk": 0.028169014084507005,
+      "gold_risk": 0.028169014084507005
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.75
+      },
+      "coverage": 0.251,
+      "O_risk": 0.015936254980079667,
+      "gold_risk": 0.015936254980079667
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.8
+      },
+      "coverage": 0.198,
+      "O_risk": 0.005050505050505083,
+      "gold_risk": 0.005050505050505083
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.85
+      },
+      "coverage": 0.154,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.9
+      },
+      "coverage": 0.108,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.95
+      },
+      "coverage": 0.037,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.975
+      },
+      "coverage": 0.014,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.99
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.995
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.999
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.55
+      },
+      "coverage": 0.429,
+      "O_risk": 0.1631701631701632,
+      "gold_risk": 0.15617715617715622
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.6
+      },
+      "coverage": 0.376,
+      "O_risk": 0.11170212765957444,
+      "gold_risk": 0.10372340425531912
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.65
+      },
+      "coverage": 0.328,
+      "O_risk": 0.057926829268292734,
+      "gold_risk": 0.054878048780487854
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.7
+      },
+      "coverage": 0.284,
+      "O_risk": 0.028169014084507005,
+      "gold_risk": 0.028169014084507005
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.75
+      },
+      "coverage": 0.251,
+      "O_risk": 0.015936254980079667,
+      "gold_risk": 0.015936254980079667
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.8
+      },
+      "coverage": 0.198,
+      "O_risk": 0.005050505050505083,
+      "gold_risk": 0.005050505050505083
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.85
+      },
+      "coverage": 0.154,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.9
+      },
+      "coverage": 0.108,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.95
+      },
+      "coverage": 0.037,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.975
+      },
+      "coverage": 0.014,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.99
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.995
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.999
+      },
+      "coverage": 0,
+      "O_risk": null,
+      "gold_risk": null
+    }
+  ],
+  "gpt": [
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.55
+      },
+      "coverage": 0.971,
+      "O_risk": 0.13285272914521107,
+      "gold_risk": 0.13903192584963953
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.6
+      },
+      "coverage": 0.951,
+      "O_risk": 0.12618296529968454,
+      "gold_risk": 0.13249211356466872
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.65
+      },
+      "coverage": 0.94,
+      "O_risk": 0.12340425531914889,
+      "gold_risk": 0.1297872340425532
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.7
+      },
+      "coverage": 0.919,
+      "O_risk": 0.1164309031556039,
+      "gold_risk": 0.12295973884657241
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.75
+      },
+      "coverage": 0.895,
+      "O_risk": 0.11061452513966485,
+      "gold_risk": 0.11731843575418999
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.8
+      },
+      "coverage": 0.864,
+      "O_risk": 0.10532407407407407,
+      "gold_risk": 0.11226851851851849
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.85
+      },
+      "coverage": 0.822,
+      "O_risk": 0.1009732360097324,
+      "gold_risk": 0.1082725060827251
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.9
+      },
+      "coverage": 0.757,
+      "O_risk": 0.08982826948480849,
+      "gold_risk": 0.09775429326287977
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.95
+      },
+      "coverage": 0.679,
+      "O_risk": 0.06921944035346095,
+      "gold_risk": 0.07805596465390274
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.975
+      },
+      "coverage": 0.596,
+      "O_risk": 0.05369127516778527,
+      "gold_risk": 0.0587248322147651
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.99
+      },
+      "coverage": 0.484,
+      "O_risk": 0.02892561983471076,
+      "gold_risk": 0.03305785123966942
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.995
+      },
+      "coverage": 0.405,
+      "O_risk": 0.014814814814814836,
+      "gold_risk": 0.01728395061728394
+    },
+    {
+      "family": "M",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.999
+      },
+      "coverage": 0.222,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.55
+      },
+      "coverage": 0.971,
+      "O_risk": 0.13285272914521107,
+      "gold_risk": 0.13903192584963953
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.6
+      },
+      "coverage": 0.963,
+      "O_risk": 0.12876427829698855,
+      "gold_risk": 0.13499480789200413
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.65
+      },
+      "coverage": 0.957,
+      "O_risk": 0.12643678160919536,
+      "gold_risk": 0.13270637408568442
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.7
+      },
+      "coverage": 0.945,
+      "O_risk": 0.12063492063492065,
+      "gold_risk": 0.12698412698412698
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.75
+      },
+      "coverage": 0.938,
+      "O_risk": 0.11513859275053306,
+      "gold_risk": 0.12153518123667373
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.8
+      },
+      "coverage": 0.926,
+      "O_risk": 0.11015118790496758,
+      "gold_risk": 0.1166306695464363
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.85
+      },
+      "coverage": 0.911,
+      "O_risk": 0.10537870472008781,
+      "gold_risk": 0.11196487376509334
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.9
+      },
+      "coverage": 0.88,
+      "O_risk": 0.09204545454545454,
+      "gold_risk": 0.09886363636363638
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.95
+      },
+      "coverage": 0.842,
+      "O_risk": 0.07244655581947745,
+      "gold_risk": 0.07957244655581952
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.975
+      },
+      "coverage": 0.805,
+      "O_risk": 0.05714285714285716,
+      "gold_risk": 0.060869565217391286
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.99
+      },
+      "coverage": 0.752,
+      "O_risk": 0.03856382978723405,
+      "gold_risk": 0.04122340425531912
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.995
+      },
+      "coverage": 0.697,
+      "O_risk": 0.03012912482065999,
+      "gold_risk": 0.031563845050215256
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.55,
+        "B": 0.999
+      },
+      "coverage": 0.561,
+      "O_risk": 0.0267379679144385,
+      "gold_risk": 0.0267379679144385
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.55
+      },
+      "coverage": 0.959,
+      "O_risk": 0.13034410844629818,
+      "gold_risk": 0.1366006256517206
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.6
+      },
+      "coverage": 0.951,
+      "O_risk": 0.12618296529968454,
+      "gold_risk": 0.13249211356466872
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.65
+      },
+      "coverage": 0.945,
+      "O_risk": 0.12380952380952381,
+      "gold_risk": 0.13015873015873014
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.7
+      },
+      "coverage": 0.933,
+      "O_risk": 0.11789924973204713,
+      "gold_risk": 0.12433011789924975
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.75
+      },
+      "coverage": 0.926,
+      "O_risk": 0.11231101511879049,
+      "gold_risk": 0.11879049676025921
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.8
+      },
+      "coverage": 0.914,
+      "O_risk": 0.10722100656455147,
+      "gold_risk": 0.11378555798687084
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.85
+      },
+      "coverage": 0.899,
+      "O_risk": 0.1023359288097887,
+      "gold_risk": 0.10901001112347053
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.9
+      },
+      "coverage": 0.868,
+      "O_risk": 0.08870967741935487,
+      "gold_risk": 0.09562211981566815
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.95
+      },
+      "coverage": 0.83,
+      "O_risk": 0.06867469879518073,
+      "gold_risk": 0.07590361445783134
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.975
+      },
+      "coverage": 0.793,
+      "O_risk": 0.05296343001261039,
+      "gold_risk": 0.05674653215636827
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.99
+      },
+      "coverage": 0.74,
+      "O_risk": 0.03378378378378377,
+      "gold_risk": 0.03648648648648645
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.995
+      },
+      "coverage": 0.685,
+      "O_risk": 0.02481751824817513,
+      "gold_risk": 0.026277372262773713
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.6,
+        "B": 0.999
+      },
+      "coverage": 0.549,
+      "O_risk": 0.02003642987249543,
+      "gold_risk": 0.02003642987249543
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.55
+      },
+      "coverage": 0.954,
+      "O_risk": 0.12997903563941304,
+      "gold_risk": 0.13626834381551367
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.6
+      },
+      "coverage": 0.946,
+      "O_risk": 0.12579281183932345,
+      "gold_risk": 0.13213530655391126
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.65
+      },
+      "coverage": 0.94,
+      "O_risk": 0.12340425531914889,
+      "gold_risk": 0.1297872340425532
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.7
+      },
+      "coverage": 0.928,
+      "O_risk": 0.11745689655172409,
+      "gold_risk": 0.12392241379310343
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.75
+      },
+      "coverage": 0.921,
+      "O_risk": 0.1118349619978285,
+      "gold_risk": 0.11834961997828453
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.8
+      },
+      "coverage": 0.909,
+      "O_risk": 0.10671067106710674,
+      "gold_risk": 0.11331133113311331
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.85
+      },
+      "coverage": 0.894,
+      "O_risk": 0.10178970917225949,
+      "gold_risk": 0.10850111856823264
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.9
+      },
+      "coverage": 0.863,
+      "O_risk": 0.08806488991888761,
+      "gold_risk": 0.09501738122827341
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.95
+      },
+      "coverage": 0.825,
+      "O_risk": 0.06787878787878787,
+      "gold_risk": 0.07515151515151519
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.975
+      },
+      "coverage": 0.788,
+      "O_risk": 0.05203045685279184,
+      "gold_risk": 0.055837563451776595
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.99
+      },
+      "coverage": 0.735,
+      "O_risk": 0.03265306122448974,
+      "gold_risk": 0.03537414965986396
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.995
+      },
+      "coverage": 0.68,
+      "O_risk": 0.02352941176470591,
+      "gold_risk": 0.025000000000000022
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.65,
+        "B": 0.999
+      },
+      "coverage": 0.544,
+      "O_risk": 0.018382352941176516,
+      "gold_risk": 0.018382352941176516
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.55
+      },
+      "coverage": 0.945,
+      "O_risk": 0.12910052910052905,
+      "gold_risk": 0.1354497354497355
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.6
+      },
+      "coverage": 0.937,
+      "O_risk": 0.12486659551760937,
+      "gold_risk": 0.13127001067235855
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.65
+      },
+      "coverage": 0.931,
+      "O_risk": 0.12244897959183676,
+      "gold_risk": 0.1288936627282492
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.7
+      },
+      "coverage": 0.919,
+      "O_risk": 0.1164309031556039,
+      "gold_risk": 0.12295973884657241
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.75
+      },
+      "coverage": 0.912,
+      "O_risk": 0.11074561403508776,
+      "gold_risk": 0.11732456140350878
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.8
+      },
+      "coverage": 0.9,
+      "O_risk": 0.10555555555555551,
+      "gold_risk": 0.11222222222222222
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.85
+      },
+      "coverage": 0.885,
+      "O_risk": 0.10056497175141244,
+      "gold_risk": 0.10734463276836159
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.9
+      },
+      "coverage": 0.854,
+      "O_risk": 0.0866510538641686,
+      "gold_risk": 0.09367681498829039
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.95
+      },
+      "coverage": 0.816,
+      "O_risk": 0.06617647058823528,
+      "gold_risk": 0.07352941176470584
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.975
+      },
+      "coverage": 0.779,
+      "O_risk": 0.05006418485237485,
+      "gold_risk": 0.05391527599486523
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.99
+      },
+      "coverage": 0.726,
+      "O_risk": 0.030303030303030276,
+      "gold_risk": 0.03305785123966942
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.995
+      },
+      "coverage": 0.671,
+      "O_risk": 0.02086438152011927,
+      "gold_risk": 0.02235469448584204
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.7,
+        "B": 0.999
+      },
+      "coverage": 0.535,
+      "O_risk": 0.01495327102803734,
+      "gold_risk": 0.01495327102803734
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.55
+      },
+      "coverage": 0.928,
+      "O_risk": 0.1293103448275862,
+      "gold_risk": 0.13577586206896552
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.6
+      },
+      "coverage": 0.92,
+      "O_risk": 0.125,
+      "gold_risk": 0.13152173913043474
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.65
+      },
+      "coverage": 0.914,
+      "O_risk": 0.12253829321663023,
+      "gold_risk": 0.12910284463894972
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.7
+      },
+      "coverage": 0.902,
+      "O_risk": 0.11640798226164084,
+      "gold_risk": 0.12305986696230597
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.75
+      },
+      "coverage": 0.895,
+      "O_risk": 0.11061452513966485,
+      "gold_risk": 0.11731843575418999
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.8
+      },
+      "coverage": 0.883,
+      "O_risk": 0.10532276330690826,
+      "gold_risk": 0.11211778029445074
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.85
+      },
+      "coverage": 0.868,
+      "O_risk": 0.10023041474654382,
+      "gold_risk": 0.1071428571428571
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.9
+      },
+      "coverage": 0.837,
+      "O_risk": 0.08602150537634412,
+      "gold_risk": 0.09318996415770608
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.95
+      },
+      "coverage": 0.799,
+      "O_risk": 0.06508135168961204,
+      "gold_risk": 0.07259073842302877
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.975
+      },
+      "coverage": 0.762,
+      "O_risk": 0.048556430446194176,
+      "gold_risk": 0.05249343832021003
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.99
+      },
+      "coverage": 0.709,
+      "O_risk": 0.028208744710860323,
+      "gold_risk": 0.031029619181946355
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.995
+      },
+      "coverage": 0.654,
+      "O_risk": 0.01834862385321101,
+      "gold_risk": 0.019877675840978548
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.75,
+        "B": 0.999
+      },
+      "coverage": 0.518,
+      "O_risk": 0.01158301158301156,
+      "gold_risk": 0.01158301158301156
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.55
+      },
+      "coverage": 0.909,
+      "O_risk": 0.1298129812981298,
+      "gold_risk": 0.13641364136413636
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.6
+      },
+      "coverage": 0.901,
+      "O_risk": 0.12541620421753608,
+      "gold_risk": 0.13207547169811318
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.65
+      },
+      "coverage": 0.895,
+      "O_risk": 0.12290502793296088,
+      "gold_risk": 0.129608938547486
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.7
+      },
+      "coverage": 0.883,
+      "O_risk": 0.11664779161947902,
+      "gold_risk": 0.1234428086070215
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.75
+      },
+      "coverage": 0.876,
+      "O_risk": 0.11073059360730597,
+      "gold_risk": 0.11757990867579904
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.8
+      },
+      "coverage": 0.864,
+      "O_risk": 0.10532407407407407,
+      "gold_risk": 0.11226851851851849
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.85
+      },
+      "coverage": 0.849,
+      "O_risk": 0.10011778563015317,
+      "gold_risk": 0.10718492343934038
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.9
+      },
+      "coverage": 0.818,
+      "O_risk": 0.08557457212713937,
+      "gold_risk": 0.09290953545232272
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.95
+      },
+      "coverage": 0.78,
+      "O_risk": 0.0641025641025641,
+      "gold_risk": 0.07179487179487176
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.975
+      },
+      "coverage": 0.743,
+      "O_risk": 0.0471063257065949,
+      "gold_risk": 0.05114401076716013
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.99
+      },
+      "coverage": 0.69,
+      "O_risk": 0.02608695652173909,
+      "gold_risk": 0.02898550724637683
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.995
+      },
+      "coverage": 0.635,
+      "O_risk": 0.015748031496062964,
+      "gold_risk": 0.017322834645669305
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.8,
+        "B": 0.999
+      },
+      "coverage": 0.499,
+      "O_risk": 0.008016032064128265,
+      "gold_risk": 0.008016032064128265
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.55
+      },
+      "coverage": 0.882,
+      "O_risk": 0.1315192743764172,
+      "gold_risk": 0.13832199546485258
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.6
+      },
+      "coverage": 0.874,
+      "O_risk": 0.12700228832951943,
+      "gold_risk": 0.1338672768878718
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.65
+      },
+      "coverage": 0.868,
+      "O_risk": 0.12442396313364057,
+      "gold_risk": 0.13133640552995396
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.7
+      },
+      "coverage": 0.856,
+      "O_risk": 0.1179906542056075,
+      "gold_risk": 0.125
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.75
+      },
+      "coverage": 0.849,
+      "O_risk": 0.11189634864546527,
+      "gold_risk": 0.11896348645465249
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.8
+      },
+      "coverage": 0.837,
+      "O_risk": 0.10633213859020307,
+      "gold_risk": 0.11350059737156515
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.85
+      },
+      "coverage": 0.822,
+      "O_risk": 0.1009732360097324,
+      "gold_risk": 0.1082725060827251
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.9
+      },
+      "coverage": 0.791,
+      "O_risk": 0.08596713021491786,
+      "gold_risk": 0.09355246523388117
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.95
+      },
+      "coverage": 0.753,
+      "O_risk": 0.06374501992031878,
+      "gold_risk": 0.07171314741035861
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.975
+      },
+      "coverage": 0.716,
+      "O_risk": 0.0460893854748603,
+      "gold_risk": 0.05027932960893855
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.99
+      },
+      "coverage": 0.663,
+      "O_risk": 0.02413273001508298,
+      "gold_risk": 0.02714932126696834
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.995
+      },
+      "coverage": 0.608,
+      "O_risk": 0.013157894736842146,
+      "gold_risk": 0.014802631578947345
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.85,
+        "B": 0.999
+      },
+      "coverage": 0.472,
+      "O_risk": 0.004237288135593209,
+      "gold_risk": 0.004237288135593209
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.55
+      },
+      "coverage": 0.848,
+      "O_risk": 0.1367924528301887,
+      "gold_risk": 0.14386792452830188
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.6
+      },
+      "coverage": 0.84,
+      "O_risk": 0.13214285714285712,
+      "gold_risk": 0.13928571428571423
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.65
+      },
+      "coverage": 0.834,
+      "O_risk": 0.1294964028776978,
+      "gold_risk": 0.13669064748201443
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.7
+      },
+      "coverage": 0.822,
+      "O_risk": 0.12287104622871048,
+      "gold_risk": 0.13017031630170317
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.75
+      },
+      "coverage": 0.815,
+      "O_risk": 0.1165644171779141,
+      "gold_risk": 0.12392638036809811
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.8
+      },
+      "coverage": 0.803,
+      "O_risk": 0.11083437110834371,
+      "gold_risk": 0.11830635118306354
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.85
+      },
+      "coverage": 0.788,
+      "O_risk": 0.10532994923857864,
+      "gold_risk": 0.11294416243654826
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.9
+      },
+      "coverage": 0.757,
+      "O_risk": 0.08982826948480849,
+      "gold_risk": 0.09775429326287977
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.95
+      },
+      "coverage": 0.719,
+      "O_risk": 0.06675938803894299,
+      "gold_risk": 0.07510431154381081
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.975
+      },
+      "coverage": 0.682,
+      "O_risk": 0.048387096774193505,
+      "gold_risk": 0.05278592375366564
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.99
+      },
+      "coverage": 0.629,
+      "O_risk": 0.025437201907790197,
+      "gold_risk": 0.02861685214626386
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.995
+      },
+      "coverage": 0.574,
+      "O_risk": 0.013937282229965153,
+      "gold_risk": 0.015679442508710784
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.9,
+        "B": 0.999
+      },
+      "coverage": 0.438,
+      "O_risk": 0.004566210045662156,
+      "gold_risk": 0.004566210045662156
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.55
+      },
+      "coverage": 0.808,
+      "O_risk": 0.14232673267326734,
+      "gold_risk": 0.14975247524752477
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.6
+      },
+      "coverage": 0.8,
+      "O_risk": 0.13749999999999996,
+      "gold_risk": 0.14500000000000002
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.65
+      },
+      "coverage": 0.794,
+      "O_risk": 0.13476070528967254,
+      "gold_risk": 0.14231738035264485
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.7
+      },
+      "coverage": 0.782,
+      "O_risk": 0.12787723785166238,
+      "gold_risk": 0.13554987212276215
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.75
+      },
+      "coverage": 0.775,
+      "O_risk": 0.1212903225806452,
+      "gold_risk": 0.12903225806451613
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.8
+      },
+      "coverage": 0.763,
+      "O_risk": 0.11533420707732633,
+      "gold_risk": 0.1231979030144168
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.85
+      },
+      "coverage": 0.748,
+      "O_risk": 0.10962566844919786,
+      "gold_risk": 0.11764705882352944
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.9
+      },
+      "coverage": 0.717,
+      "O_risk": 0.0934449093444909,
+      "gold_risk": 0.101813110181311
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.95
+      },
+      "coverage": 0.679,
+      "O_risk": 0.06921944035346095,
+      "gold_risk": 0.07805596465390274
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.975
+      },
+      "coverage": 0.642,
+      "O_risk": 0.049844236760124616,
+      "gold_risk": 0.05451713395638624
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.99
+      },
+      "coverage": 0.589,
+      "O_risk": 0.025466893039049254,
+      "gold_risk": 0.028862478777589184
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.995
+      },
+      "coverage": 0.534,
+      "O_risk": 0.01310861423220977,
+      "gold_risk": 0.014981273408239737
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.95,
+        "B": 0.999
+      },
+      "coverage": 0.398,
+      "O_risk": 0.002512562814070307,
+      "gold_risk": 0.002512562814070307
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.55
+      },
+      "coverage": 0.762,
+      "O_risk": 0.15091863517060367,
+      "gold_risk": 0.15879265091863515
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.6
+      },
+      "coverage": 0.754,
+      "O_risk": 0.1458885941644562,
+      "gold_risk": 0.15384615384615385
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.65
+      },
+      "coverage": 0.748,
+      "O_risk": 0.143048128342246,
+      "gold_risk": 0.1510695187165776
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.7
+      },
+      "coverage": 0.736,
+      "O_risk": 0.13586956521739135,
+      "gold_risk": 0.1440217391304348
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.75
+      },
+      "coverage": 0.729,
+      "O_risk": 0.12894375857338825,
+      "gold_risk": 0.13717421124828533
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.8
+      },
+      "coverage": 0.717,
+      "O_risk": 0.12273361227336121,
+      "gold_risk": 0.13110181311018132
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.85
+      },
+      "coverage": 0.702,
+      "O_risk": 0.11680911680911676,
+      "gold_risk": 0.1253561253561254
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.9
+      },
+      "coverage": 0.671,
+      "O_risk": 0.09985096870342769,
+      "gold_risk": 0.10879284649776455
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.95
+      },
+      "coverage": 0.633,
+      "O_risk": 0.07424960505529221,
+      "gold_risk": 0.0837282780410743
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.975
+      },
+      "coverage": 0.596,
+      "O_risk": 0.05369127516778527,
+      "gold_risk": 0.0587248322147651
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.99
+      },
+      "coverage": 0.543,
+      "O_risk": 0.027624309392265234,
+      "gold_risk": 0.03130755064456725
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.995
+      },
+      "coverage": 0.488,
+      "O_risk": 0.014344262295082011,
+      "gold_risk": 0.016393442622950838
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.975,
+        "B": 0.999
+      },
+      "coverage": 0.352,
+      "O_risk": 0.0028409090909090606,
+      "gold_risk": 0.0028409090909090606
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.55
+      },
+      "coverage": 0.703,
+      "O_risk": 0.16216216216216217,
+      "gold_risk": 0.170697012802276
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.6
+      },
+      "coverage": 0.695,
+      "O_risk": 0.15683453237410072,
+      "gold_risk": 0.16546762589928055
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.65
+      },
+      "coverage": 0.689,
+      "O_risk": 0.15384615384615385,
+      "gold_risk": 0.16255442670537013
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.7
+      },
+      "coverage": 0.677,
+      "O_risk": 0.1462333825701625,
+      "gold_risk": 0.15509601181683896
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.75
+      },
+      "coverage": 0.67,
+      "O_risk": 0.13880597014925378,
+      "gold_risk": 0.14776119402985077
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.8
+      },
+      "coverage": 0.658,
+      "O_risk": 0.1322188449848024,
+      "gold_risk": 0.1413373860182371
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.85
+      },
+      "coverage": 0.643,
+      "O_risk": 0.12597200622083982,
+      "gold_risk": 0.13530326594090203
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.9
+      },
+      "coverage": 0.612,
+      "O_risk": 0.10784313725490191,
+      "gold_risk": 0.11764705882352944
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.95
+      },
+      "coverage": 0.574,
+      "O_risk": 0.08013937282229966,
+      "gold_risk": 0.09059233449477355
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.975
+      },
+      "coverage": 0.537,
+      "O_risk": 0.05772811918063314,
+      "gold_risk": 0.06331471135940414
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.99
+      },
+      "coverage": 0.484,
+      "O_risk": 0.02892561983471076,
+      "gold_risk": 0.03305785123966942
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.995
+      },
+      "coverage": 0.429,
+      "O_risk": 0.013986013986013957,
+      "gold_risk": 0.01631701631701632
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.99,
+        "B": 0.999
+      },
+      "coverage": 0.293,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.55
+      },
+      "coverage": 0.679,
+      "O_risk": 0.16789396170839466,
+      "gold_risk": 0.17673048600883656
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.6
+      },
+      "coverage": 0.671,
+      "O_risk": 0.16244411326378538,
+      "gold_risk": 0.17138599105812224
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.65
+      },
+      "coverage": 0.665,
+      "O_risk": 0.15939849624060154,
+      "gold_risk": 0.16842105263157892
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.7
+      },
+      "coverage": 0.653,
+      "O_risk": 0.15160796324655434,
+      "gold_risk": 0.16079632465543647
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.75
+      },
+      "coverage": 0.646,
+      "O_risk": 0.14396284829721362,
+      "gold_risk": 0.15325077399380804
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.8
+      },
+      "coverage": 0.634,
+      "O_risk": 0.13722397476340698,
+      "gold_risk": 0.14668769716088326
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.85
+      },
+      "coverage": 0.619,
+      "O_risk": 0.13085621970920835,
+      "gold_risk": 0.14054927302100162
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.9
+      },
+      "coverage": 0.588,
+      "O_risk": 0.11224489795918369,
+      "gold_risk": 0.12244897959183676
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.95
+      },
+      "coverage": 0.55,
+      "O_risk": 0.08363636363636362,
+      "gold_risk": 0.0945454545454546
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.975
+      },
+      "coverage": 0.513,
+      "O_risk": 0.060428849902534165,
+      "gold_risk": 0.06627680311890838
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.99
+      },
+      "coverage": 0.46,
+      "O_risk": 0.0304347826086957,
+      "gold_risk": 0.034782608695652195
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.995
+      },
+      "coverage": 0.405,
+      "O_risk": 0.014814814814814836,
+      "gold_risk": 0.01728395061728394
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.995,
+        "B": 0.999
+      },
+      "coverage": 0.269,
+      "O_risk": 0,
+      "gold_risk": 0
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.55
+      },
+      "coverage": 0.632,
+      "O_risk": 0.180379746835443,
+      "gold_risk": 0.189873417721519
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.6
+      },
+      "coverage": 0.624,
+      "O_risk": 0.17467948717948723,
+      "gold_risk": 0.1842948717948718
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.65
+      },
+      "coverage": 0.618,
+      "O_risk": 0.17152103559870546,
+      "gold_risk": 0.18122977346278313
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.7
+      },
+      "coverage": 0.606,
+      "O_risk": 0.1633663366336634,
+      "gold_risk": 0.1732673267326733
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.75
+      },
+      "coverage": 0.599,
+      "O_risk": 0.1552587646076795,
+      "gold_risk": 0.1652754590984975
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.8
+      },
+      "coverage": 0.587,
+      "O_risk": 0.14821124361158433,
+      "gold_risk": 0.15843270868824533
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.85
+      },
+      "coverage": 0.572,
+      "O_risk": 0.14160839160839156,
+      "gold_risk": 0.15209790209790208
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.9
+      },
+      "coverage": 0.541,
+      "O_risk": 0.12199630314232901,
+      "gold_risk": 0.13308687615526804
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.95
+      },
+      "coverage": 0.503,
+      "O_risk": 0.09145129224652082,
+      "gold_risk": 0.1033797216699801
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.975
+      },
+      "coverage": 0.466,
+      "O_risk": 0.0665236051502146,
+      "gold_risk": 0.07296137339055797
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.99
+      },
+      "coverage": 0.413,
+      "O_risk": 0.03389830508474578,
+      "gold_risk": 0.03874092009685226
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.995
+      },
+      "coverage": 0.358,
+      "O_risk": 0.016759776536312887,
+      "gold_risk": 0.019553072625698276
+    },
+    {
+      "family": "D",
+      "threshold": {
+        "A": 0.999,
+        "B": 0.999
+      },
+      "coverage": 0.222,
+      "O_risk": 0,
+      "gold_risk": 0
+    }
+  ]
+}
