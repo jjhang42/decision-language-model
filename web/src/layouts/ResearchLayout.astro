@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-const title='fsat decision language model — 동결된 LLM의 빠른 이진선택';
-const description='후보 판독과 선택적 일반 생성 전환의 지연·판단 품질을 Qwen3.5-2B와 GPT-OSS 20B에서 평가합니다.';
+import provenance from '../data/provenance.json';
+const title=`fsat decision language model — ${provenance.title}`;
+const description='Qwen3.5-2B와 GPT-OSS 20B에서 A/B 로짓 판독과 선택적 일반 생성의 판정 품질·요청 지연을 평가합니다.';
 const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
