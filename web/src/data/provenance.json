@@ -2,7 +2,7 @@
   "title": "동결된 범용 LLM을 이용한 빠른 이진선택 연구",
   "edition": "1차 보고서 · 2026-12-15",
   "sources": {
-    "final_submission/paper/MLSYS_OUTLINE.md": "98c790bdf81ca1437b9362b8cb7f6479b5d6d269a1cbba3f5b28d40bb36cb045",
+    "final_submission/paper/MLSYS_OUTLINE.md": "b77a4f859035b5749e0de868158f15f20c8796a482cb15879b6fc33f3bdc485c",
     "runs/output_projection_ablation_20261215_v1/SUMMARY.json": "00dc0e2133251a1dc093a7456b6dddda3a5af5bb5d05e5a27257008ff35b02c5",
     "runs/selective_decision_policy_20261215_v1/SUMMARY.json": "63b9538dc6e9b9efa4203e0a2a332032613aabc0aa4004201479340a72ce2eb0",
     "runs/selective_decision_policy_20261215_v1/CURVES.json": "9cca7f1cb273a810c4f27d3b226cff58b5338e90cec5821138386eb99b29c23b",
