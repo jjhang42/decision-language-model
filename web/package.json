@@ -1,0 +1,43 @@
+{
+  "name": "decision-language-model",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/astro.mjs dev --host 127.0.0.1",
+    "content:sync": "node scripts/prepare-research-data.mjs",
+    "verify:data": "node scripts/verify-research-data.mjs",
+    "check": "node scripts/astro.mjs check",
+    "test": "vitest run",
+    "build": "npm run verify:data && node scripts/astro.mjs build && node scripts/check-build.mjs",
+    "preview": "node scripts/astro.mjs preview --host 127.0.0.1 --port 4321",
+    "test:e2e": "playwright test"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/react": "7.1.10",
+    "@radix-ui/react-tabs": "1.2.4",
+    "astro": "7.5.1",
+    "motion": "15.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
