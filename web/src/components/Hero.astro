@@ -1,21 +1,17 @@
 <section id="top" class="hero wrap" aria-labelledby="title">
   <div class="hero-copy">
     <h1 id="title" lang="en">fsat decision<br />language model<span class="title-period">.</span></h1>
-    <p class="research-title">동결된 범용 LLM을 이용한 빠른 이진선택 연구</p>
-    <p class="hero-question">Yes/No만 필요한 순간에도<br />답변을 끝까지 생성해야 할까?</p>
-    <p class="hero-description">동결된 두 LLM에서 후보 판독과 선택적 일반 생성 전환의 지연·판단 품질을 평가합니다.</p>
-    <div class="hero-actions"><a class="solid-button" href="#abstract">연구 읽기 <span aria-hidden="true">↓</span></a><a class="text-button" href="#explore">작동 방식 탐색 <span aria-hidden="true">›</span></a></div>
+    <div class="hero-actions"><a class="solid-button" href="#abstract">연구 읽기 <span aria-hidden="true">↓</span></a><a class="text-button" href="#explore" aria-label="작동 방식 탐색">탐색 <span aria-hidden="true">›</span></a></div>
   </div>
   <figure class="hero-figure">
-    <figcaption><h2>선택적 일반 생성 경로</h2><p>후보를 먼저 읽고, 라벨별 문턱에 따라 반환 경로를 고릅니다.</p></figcaption>
+    <figcaption><h2>처리 경로</h2></figcaption>
     <div class="decision-diagram" role="group" aria-label="후보 판독 후 즉시 반환 또는 일반 생성으로 전환하는 경로">
-      <div class="diagram-node diagram-input"><span class="diagram-symbol" aria-hidden="true">?</span><strong>상황과 질문</strong><small>합성 은행 규칙 문항</small></div>
+      <div class="diagram-node diagram-input"><strong>상황·질문</strong></div>
       <svg class="diagram-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg>
-      <div class="diagram-node diagram-model"><span class="diagram-symbol" aria-hidden="true">A / B</span><strong>후보 판독</strong><small>기존 출력층 · 가중치 고정</small></div>
+      <div class="diagram-node diagram-model"><strong>후보 판독</strong></div>
       <svg class="diagram-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg>
-      <div class="diagram-paths"><div class="diagram-route immediate"><span>문턱 통과</span><strong>JSON 조립</strong><small>즉시 반환</small></div><div class="diagram-route fallback"><span>문턱 미달</span><strong>일반 생성</strong><small>같은 모델로 전환</small></div></div>
+      <div class="diagram-paths"><div class="diagram-route immediate"><strong>즉시 반환</strong></div><div class="diagram-route fallback"><strong>일반 생성</strong></div></div>
     </div>
-    <div class="figure-code"><span>A = Yes · B = No</span><code>{'{"decision":"A"}'}</code></div>
   </figure>
 </section>
 
