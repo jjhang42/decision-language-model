@@ -1,0 +1,10 @@
+import rawPolicy from '../data/policy.json';
+import type { Model, Policy } from './research-types';
+export const policy = rawPolicy as Record<Model, Policy>;
+export const modelIds: Model[] = ['qwen', 'gpt'];
+export const labels = { A: 'Yes (A)', B: 'No (B)' };
+export const labelText = (value: string | null) => value === 'A' ? labels.A : value === 'B' ? labels.B : '미완료';
+export const pct = (value: number | null, digits = 2) => value === null ? '반환 문항 없음' : `${(value * 100).toFixed(digits)}%`;
+export const number = (value: number, digits = 1) => value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+export const estimate = (value: { k: number; n: number }) => `${value.k.toLocaleString()} / ${value.n.toLocaleString()}`;
+export const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
