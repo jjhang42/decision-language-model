@@ -19,6 +19,8 @@ npm run preview
 
 미리보기 경로는 `http://127.0.0.1:4321/decision-language-model/`입니다. 개발 서버는 `npm run dev`로 시작합니다. 테스트는 설치된 Chrome의 격리된 프로필을 사용하며 `npm run test:e2e`로 실행합니다.
 
+이미 실행 중인 미리보기나 배포 URL을 검사할 때는 `TEST_BASE_URL` 환경 변수로 주소를 지정합니다. 이때 테스트가 별도 서버를 시작하지 않습니다. 예: `TEST_BASE_URL=https://jjhang42.github.io/decision-language-model/ npm run test:e2e` (PowerShell에서는 `$env:TEST_BASE_URL`로 지정).
+
 ## 수정 위치
 
 - `src/content/`: 초록·서론 전문과 웹용 요약.
