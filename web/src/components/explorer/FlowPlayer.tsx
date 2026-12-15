@@ -5,7 +5,7 @@ export default function FlowPlayer({state,update,playing,setPlaying}:Props){
   const steps=[
     '상황·질문',
     '본문 층 처리',
-    'A/B 후보 판독',
+    'A/B 로짓 판독',
     '라벨별 임계값',
     fallback?'일반 생성 전환':'JSON 조립',
     '판정 반환',

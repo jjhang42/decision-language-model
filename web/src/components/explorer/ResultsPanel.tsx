@@ -12,10 +12,11 @@ export default function ResultsPanel({state,update}:Props){
   const isPolicy=state.experiment==='policy';
   const latency=p.latency.summary[state.metric];
   const routeNames={A:'전체 투영+생성',B:'전체 투영+조립',C:'두 행 투영+조립'};
+  const conditions={A:'①',B:'②',C:'③'};
   const rows=isPolicy?[
     {name:'일반 생성 O',value:latency.reference_ms,color:'var(--chart-muted)'},
     {name:'선택적 정책 D',value:latency.policy_ms,color:'var(--accent)'},
-  ]:(['A','B','C'] as const).map(route=>({name:`${route} · ${routeNames[route]}`,value:state.metric==='mean'?a.routes[route].mean_ms:a.routes[route].complete_p50_p95_ms[state.metric==='p50'?0:1],color:route==='A'?'var(--chart-muted)':route==='B'?'var(--chart-secondary)':'var(--accent)'}));
+  ]:(['A','B','C'] as const).map(route=>({name:`${conditions[route]} · ${routeNames[route]}`,value:state.metric==='mean'?a.routes[route].mean_ms:a.routes[route].complete_p50_p95_ms[state.metric==='p50'?0:1],color:route==='A'?'var(--chart-muted)':route==='B'?'var(--chart-secondary)':'var(--accent)'}));
   return <div>
     <div className="panel-heading"><h3>지연·품질</h3></div>
     <div className="control-row"><div className="segmented" role="group" aria-label="실험 선택"><button aria-pressed={!isPolicy} onClick={()=>update({experiment:'ablation'})}>실험 1 · 비용 분리</button><button aria-pressed={isPolicy} onClick={()=>update({experiment:'policy'})}>실험 2 · 선택적 전환</button></div>
@@ -25,7 +26,7 @@ export default function ResultsPanel({state,update}:Props){
       <ResponsiveContainer width="100%" height={290}>
         <BarChart data={rows} margin={{top:15,right:15,left:8,bottom:12}} accessibilityLayer>
           <CartesianGrid vertical={false} stroke="var(--line)"/>
-          <XAxis dataKey="name" tick={{fontSize:12,fill:'var(--muted)'}} interval={0} axisLine={false} tickLine={false}/>
+          <XAxis dataKey="name" tick={{fontSize:12,fill:'var(--muted)'}} tickFormatter={(value:string)=>isPolicy?value:value.split(' · ')[0]} interval={0} axisLine={false} tickLine={false}/>
           <YAxis scale={log?'log':'linear'} domain={log?[1,'auto']:[0,'auto']} tick={{fontSize:12,fill:'var(--muted)'}} axisLine={false} tickLine={false} width={66} tickFormatter={v=>number(Number(v),0)} label={{value:'ms',position:'insideTopLeft',offset:0}}/>
           <Tooltip cursor={{fill:'var(--surface-raised)'}} formatter={value=>[`${number(Number(value),2)} ms`,'지연']} contentStyle={{borderRadius:12,border:'1px solid var(--line)',background:'var(--surface)',color:'var(--ink)',fontSize:14}} itemStyle={{color:'var(--ink)'}}/>
           <Bar dataKey="value" name="지연" maxBarSize={110} radius={[8,8,0,0]} isAnimationActive={false} shape={(props:unknown)=>{const {payload,...shape}=props as RectangleProps & {payload:{color:string}};return <Rectangle {...shape} fill={payload?.color||'var(--accent)'}/>;}} />
@@ -41,7 +42,7 @@ export default function ResultsPanel({state,update}:Props){
       <details className="data-details"><summary>품질 목표: {p.qualityPassed?'충족':'미충족'}</summary><table><tbody><tr><th scope="row">일반 생성 일치율 95% CI</th><td>{pct(p.acceptedAgreement.ci95[0])}–{pct(p.acceptedAgreement.ci95[1])}</td></tr><tr><th scope="row">목표 하한</th><td>90%</td></tr></tbody></table></details>
       <details className="data-details"><summary>전체 시도 지연</summary><p className="small muted">미완료 포함 1,000시도 · {metricLabel[state.metric]}: O {number(p.allAttempts.summary[state.metric].reference_ms,2)} → D {number(p.allAttempts.summary[state.metric].policy_ms,2)} ms · {pct(p.allAttempts.summary[state.metric].reduction)} 감소.</p></details>
     </>:<>
-      <div className="ablation-reading"><p><span>A → B</span><strong>후속 생성 생략</strong>{state.metric!=='mean'?<b>{a.paired.AB.quantiles[state.metric==='p50'?0:1].reduction_pct.toFixed(2)}% 감소</b>:<b>생성·종료 처리 비용 분리</b>}</p><p><span>B → C</span><strong>출력 행 축소</strong>{state.metric!=='mean'?<b>{a.paired.BC.quantiles[state.metric==='p50'?0:1].reduction_pct.toFixed(2)}% 감소</b>:<b>출력 투영 비용 분리</b>}</p></div>
+      <div className="ablation-reading"><p><span>① → ②</span><strong>후속 생성 생략</strong>{state.metric!=='mean'?<b>{a.paired.AB.quantiles[state.metric==='p50'?0:1].reduction_pct.toFixed(2)}% 감소</b>:<b>생성·종료 처리 비용 분리</b>}</p><p><span>② → ③</span><strong>출력 행 축소</strong>{state.metric!=='mean'?<b>{a.paired.BC.quantiles[state.metric==='p50'?0:1].reduction_pct.toFixed(2)}% 감소</b>:<b>출력 투영 비용 분리</b>}</p></div>
     </>}
   </div>;
 }
