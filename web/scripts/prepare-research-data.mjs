@@ -24,7 +24,7 @@ const abstract = manuscript.split('## Abstract')[1]?.split('## 1. Introduction')
 const rawIntro = manuscript.split('## 1. Introduction')[1]?.split('## 2. Background')[0]?.trim();
 if (!abstract || !rawIntro) throw new Error('Expected Abstract and Introduction sections');
 const editorialNote = '(근거 필요, 출처가 없으면 그냥 유지할 것).';
-const intro = rawIntro.replace(editorialNote, '').replace(/\]\(\.\.\/\.\.\/runs\/[^)]+\)/g, '](#explore)');
+const intro = rawIntro.replace(editorialNote, '').replace(/(\?\*\*)(?=\S)/g, '$1 ').replace(/\]\(\.\.\/\.\.\/runs\/[^)]+\)/g, '](#explore)');
 await save('src/content/abstract.mdx', abstract + '\n');
 await save('src/content/introduction.mdx', intro + '\n');
 
