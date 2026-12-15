@@ -80,7 +80,7 @@ test('supports keyboard and reduced motion, with no critical accessibility viola
 });
 test('retains paper and fallback results without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
- await page.goto('http://127.0.0.1:4321/decision-language-model/');
+ await page.goto(test.info().project.use.baseURL!);
  await expect(page.locator('#abstract')).toContainText('본 연구는');
  await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();await expect(page.locator('.original-intro')).toContainText('이번 연구는 네 가지');
  await page.getByText('전체 정책의 기본 결과표',{exact:true}).click();await expect(page.locator('.baseline-table')).toContainText('958');
@@ -102,4 +102,15 @@ test('supports enlarged text without document overflow',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
  await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('restores explorer after refreshing below an expanded introduction',async({page})=>{
+ await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();
+ await explorer(page);await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
+ await page.getByRole('tab',{name:/문턱 탐색/}).click();
+ await page.getByRole('combobox',{name:'Yes (A) 문턱 값 선택',exact:true}).selectOption('12');
+ await page.reload();
+ await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toBeVisible({timeout:8000});
+ await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.999');
+ await expect(page.getByRole('button',{name:'GPT-OSS 20B',exact:true})).toHaveAttribute('aria-pressed','true');
 });
