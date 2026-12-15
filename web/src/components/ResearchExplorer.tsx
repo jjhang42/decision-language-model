@@ -1,7 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
-import { MotionConfig, LazyMotion, domAnimation, useReducedMotion } from 'motion/react';
-import * as m from 'motion/react-m';
+import { useReducedMotion } from 'motion/react';
 import FlowPlayer from './explorer/FlowPlayer';
 import { base, policy } from '../lib/research-data';
 import { initialState, parseState, serializeState, switchModel } from '../lib/explorer-state';
@@ -10,7 +9,7 @@ import type { Cases, ExplorerState, Sample, View } from '../lib/research-types';
 const ResultsPanel = lazy(() => import('./explorer/ResultsPanel'));
 const ThresholdExplorer = lazy(() => import('./explorer/ThresholdExplorer'));
 const CaseViewer = lazy(() => import('./explorer/CaseViewer'));
-const views: [View,string,string][] = [['flow','작동 방식','01'],['results','지연·품질 비교','02'],['thresholds','문턱 탐색','03'],['cases','저장 사례','04']];
+const views: [View,string][] = [['flow','작동 방식'],['results','지연·품질 비교'],['thresholds','문턱 탐색'],['cases','저장 사례']];
 
 export default function ResearchExplorer() {
   const [state,setState]=useState<ExplorerState>(initialState);
@@ -77,8 +76,7 @@ export default function ResearchExplorer() {
     try{await navigator.clipboard.writeText(url);setShareStatus('현재 보기 링크를 복사했습니다.');}
     catch{setShareStatus('아래 링크를 복사해 주세요.');}
   };
-  return <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation} strict>
-    <div className="explorer" data-ready={ready?'true':'false'}>
+  return <div className="explorer" data-ready={ready?'true':'false'}>
       <div className="explorer-top">
         <div className="model-switch" role="group" aria-label="모델 선택">
           {(['qwen','gpt'] as const).map(model=><button key={model} aria-pressed={state.model===model} onClick={()=>{setState(old=>switchModel(old,model));setPlaying(false);setShareStatus('');}}>{policy[model].name}</button>)}
@@ -87,23 +85,22 @@ export default function ResearchExplorer() {
       </div>
       <Tabs.Root value={state.view} onValueChange={value=>update({view:value as View})}>
         <Tabs.List className="explorer-tabs" aria-label="연구 탐색 탭">
-          {views.map(([value,label,index])=><Tabs.Trigger key={value} value={value}><span>{index}</span>{label}</Tabs.Trigger>)}
+          {views.map(([value,label])=><Tabs.Trigger key={value} value={value}>{label}</Tabs.Trigger>)}
         </Tabs.List>
         <div className="explorer-body">
           {views.map(([view])=><Tabs.Content key={view} value={view} className="tab-panel">
-            <m.div key={`${view}-${state.model}`} initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}} transition={{duration:0.15}}>
+            <div key={`${view}-${state.model}`}>
               <Suspense fallback={<p className="loading" role="status">탐색기를 불러오는 중입니다…</p>}>
                 {view==='flow'&&<FlowPlayer state={state} update={update} playing={playing} setPlaying={setPlaying} sample={activeCase} />}
                 {view==='results'&&<ResultsPanel state={state} update={update} />}
                 {view==='thresholds'&&<ThresholdExplorer state={state} update={update} />}
                 {view==='cases'&&<CaseViewer model={state.model} selectedId={state.caseId} samples={cases?.[state.model]||[]} loading={loading} error={error} retry={loadCases} select={id=>update({caseId:id})} inspect={inspect} />}
               </Suspense>
-            </m.div>
+            </div>
           </Tabs.Content>)}
         </div>
       </Tabs.Root>
       <div className="explorer-status" aria-live="polite">{shareStatus}{shareLink&&shareStatus.includes('아래')&&<input aria-label="현재 보기 링크" readOnly value={shareLink} onFocus={e=>e.currentTarget.select()} />}</div>
       <div className="explorer-foot"><span className="status-dot" aria-hidden="true" />저장된 실험 데이터 탐색 · 새로운 GPU 추론을 실행하지 않습니다.</div>
-    </div>
-  </LazyMotion></MotionConfig>;
+    </div>;
 }
