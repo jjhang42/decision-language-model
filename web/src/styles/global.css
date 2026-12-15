@@ -102,7 +102,7 @@ summary { cursor: pointer; color: var(--accent); }
 .explorer-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 28px; padding: 5px; border-radius: 14px; background: var(--surface-soft); }
 .explorer-tabs button { min-height: 48px; padding: 10px 14px; border-radius: 10px; color: var(--muted); font-size: .9rem; line-height: 1.55; background: transparent; }
 .explorer-tabs button[data-state=active] { color: var(--ink); background: var(--surface); box-shadow: var(--control-shadow); font-weight: 600; }
-.explorer-body { min-height: 600px; padding: 36px; }
+.explorer-body { padding: 36px; }
 .panel-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
 .panel-heading h3 { font-size: 1.65rem; line-height: 1.5; font-weight: 600; }
 .control-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-block: 24px 28px; }
@@ -115,11 +115,6 @@ select { min-height: 44px; max-width: 100%; padding: 9px 12px; border: 1px solid
 .flow-node.active { color: #fff; background: var(--action); }
 .flow-node strong { font-size: .85rem; font-weight: 600; line-height: 1.6; }
 .flow-node svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-.flow-description { display: flex; align-items: flex-start; gap: 24px; min-height: 96px; padding: 26px; border-radius: 18px; background: var(--surface-soft); }
-.step-index { padding-top: 3px; color: var(--accent); font-family: var(--mono); font-size: .8rem; white-space: nowrap; }
-.flow-description h4 { font-size: 1.1rem; font-weight: 600; }
-.flow-description p { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.9; }
-.sample-note { padding-top: 18px; color: var(--accent); font-size: .85rem; }
 .playback { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 24px; }
 .playback-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .playback-buttons button { font-size: .85rem; padding: 10px 16px; }
@@ -146,8 +141,6 @@ td { color: var(--muted); }
 thead { background: var(--surface-soft); }
 .baseline-table table { min-width: 680px; }
 .baseline-table { padding-top: 20px; }
-.interpretation { margin-top: 26px; padding: 20px 24px; border-radius: 16px; color: var(--muted); background: var(--surface-soft); font-size: .9rem; line-height: 1.9; }
-.interpretation strong { color: var(--ink); font-weight: 600; }
 .result-highlight { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 22px; padding: 26px 0; margin-top: 16px; }
 .result-highlight strong { color: var(--accent); font-size: 2rem; font-weight: 600; }
 .result-highlight span { color: var(--muted); font-size: .85rem; }
@@ -258,7 +251,7 @@ thead { background: var(--surface-soft); }
   .share-button { font-size: .8rem; }
   .explorer-tabs { grid-template-columns: 1fr 1fr; margin-inline: 16px; gap: 4px; }
   .explorer-tabs button { font-size: .85rem; padding: 10px 8px; }
-  .explorer-body { padding: 28px 18px; min-height: 600px; }
+  .explorer-body { padding: 28px 18px; }
   .panel-heading { gap: 14px; margin-bottom: 24px; }
   .panel-heading h3 { font-size: 1.4rem; }
   .control-row { gap: 16px; }
@@ -266,9 +259,6 @@ thead { background: var(--surface-soft); }
   .flow-track { grid-template-columns: 1fr 1fr; gap: 8px; margin-block: 24px; }
   .flow-node { min-height: 96px; padding: 16px; gap: 12px; }
   .flow-node strong { font-size: .85rem; }
-  .flow-description { padding: 20px 18px; flex-direction: column; gap: 12px; }
-  .flow-description h4 { font-size: 1rem; }
-  .flow-description p { font-size: .9rem; }
   .playback-buttons { width: 100%; gap: 7px; }
   .playback-buttons button { flex: 1; font-size: .8rem; padding-inline: 11px; }
   .explorer-status { padding-inline: 18px; font-size: .8rem; }
@@ -277,7 +267,6 @@ thead { background: var(--surface-soft); }
   .chart-frame { padding: 16px 0 8px; }
   .table-scroll table { min-width: 430px; }
   th, td { padding: 12px 10px; font-size: .8rem; }
-  .interpretation { padding: 18px; font-size: .85rem; }
   .ablation-reading { gap: 12px; }
   .ablation-reading p { padding: 18px; }
   .ablation-reading strong { font-size: .85rem; }

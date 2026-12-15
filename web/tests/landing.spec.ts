@@ -17,10 +17,10 @@ test('renders complete manuscript and responsive public resources',async({page})
 test('plays and interrupts the explanation without stale steps',async({page})=>{
  await explorer(page);await page.getByRole('button',{name:'일반 생성 전환',exact:true}).click();
  await page.getByRole('button',{name:'처리 경로 재생',exact:true}).click();
- await expect(page.locator('.flow-description')).toContainText('본문 층 처리',{timeout:4000});
+ await expect(page.locator('.flow-track button[aria-current="step"]')).toHaveText('본문 층 처리',{timeout:4000});
  await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
  await expect(page.getByRole('button',{name:'처리 경로 재생',exact:true})).toBeVisible();
- await expect(page.locator('.step-index')).toHaveText('01 / 06');
+ await expect(page.locator('.flow-track button[aria-current="step"]')).toHaveText('상황·질문');
 });
 test('keeps quality denominators and incomplete requests visible',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'지연·품질 비교',exact:false}).click();
@@ -34,12 +34,11 @@ test('keeps quality denominators and incomplete requests visible',async({page})=
 });
 test('explores exact threshold grid, zero coverage and restores measured preset',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'임계값 탐색',exact:false}).click();
- await expect(page.getByTestId('threshold-latency')).toContainText('고정 정책의 실제 지연');
- await page.getByRole('combobox',{name:'Yes (A) 임계값 값 선택',exact:true}).selectOption('12');
- await page.getByRole('combobox',{name:'No (B) 임계값 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'Yes (A) 임계값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'No (B) 임계값 선택',exact:true}).selectOption('12');
  await expect(page.locator('.curve-summary')).toContainText('0.00%');
- await expect(page.locator('.curve-summary')).toContainText('반환 문항 없음');
- await expect(page.getByTestId('threshold-latency')).toContainText('해당 임계값 실측 없음');
+ await expect(page.locator('.curve-summary .empty-value')).toHaveText(['—','—']);
+ await expect(page.locator('.tab-panel[data-state="active"]')).not.toContainText(/실측 없음|추정 없음|해석 기준|측정 기준/);
  await page.getByRole('button',{name:'실험 정책으로 복원',exact:true}).click();
  await expect(page.locator('.curve-summary')).toContainText('45.20%');
  await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
@@ -53,7 +52,7 @@ test('selects real cases and explains an incomplete output',async({page})=>{
  await expect(page.locator('.json-output')).toContainText('미완료 · JSON 미반환');
  await page.getByRole('button',{name:'처리 경로 보기',exact:false}).click();
  await expect(page.getByRole('tab',{name:'작동 방식',exact:false})).toHaveAttribute('data-state','active');
- await expect(page.locator('.sample-note')).toContainText('sp-0799');
+ await expect(page.locator('.flow-track button[aria-current="step"]')).toHaveText('일반 생성 전환');
 });
 test('recovers case loading failure',async({page})=>{
  let first=true;await page.route('**/data/examples.json',route=>{if(first){first=false;return route.fulfill({status:503,body:'unavailable'});}return route.continue();});
@@ -68,7 +67,7 @@ test('restores share state, validates query and survives refresh',async({page})=
  await expect(page.locator('.curve-summary')).toContainText('80.50%');
  await page.reload();await expect(page.locator('.curve-summary')).toContainText('80.50%');
  await page.goto('./?model=invalid&view=unknown&a=NaN&step=999#explore');
- await expect(page.locator('.step-index')).toHaveText('01 / 06');
+ await expect(page.locator('.flow-track button[aria-current="step"]')).toHaveText('상황·질문');
  await expect(page.getByRole('button',{name:'Qwen3.5-2B',exact:true})).toHaveAttribute('aria-pressed','true');
 });
 test('supports keyboard and reduced motion, with no critical accessibility violations',async({page})=>{
@@ -108,7 +107,7 @@ test('restores explorer after refreshing below an expanded introduction',async({
  await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();
  await explorer(page);await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
  await page.getByRole('tab',{name:/임계값 탐색/}).click();
- await page.getByRole('combobox',{name:'Yes (A) 임계값 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'Yes (A) 임계값 선택',exact:true}).selectOption('12');
  await page.reload();
  await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toBeVisible({timeout:8000});
  await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.999');
@@ -135,7 +134,7 @@ test('keeps light and dark appearances readable across every explorer panel',asy
 
 test('keeps primary touch controls large and theme changes preserve selection',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'임계값 탐색',exact:true}).click();
- await page.getByRole('combobox',{name:'Yes (A) 임계값 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'Yes (A) 임계값 선택',exact:true}).selectOption('12');
  await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
  await expect(page.getByRole('slider',{name:'Yes (A) 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.999');
  await page.emulateMedia({colorScheme:'light'});

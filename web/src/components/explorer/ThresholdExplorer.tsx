@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceDot } from 'recharts';
-import { fixedPolicy, selectPoint, thresholds, presets, common } from '../../lib/explorer-state';
+import { selectPoint, thresholds, presets, common } from '../../lib/explorer-state';
 import { base, policy, pct } from '../../lib/research-data';
 import type { ExplorerState, CurvePoint, Family, Model } from '../../lib/research-types';
 interface Props { state:ExplorerState;update:(p:Partial<ExplorerState>)=>void }
@@ -22,7 +22,6 @@ export default function ThresholdExplorer({state,update}:Props){
   if(!curves)return <p className="loading" role="status">임계값별 관측값을 불러오는 중입니다…</p>;
   const risk=state.risk;
   const p=policy[state.model];const point=selectPoint(curves[state.model],state);
-  const fixed=fixedPolicy(state);
   const points=curves[state.model].filter(row=>row.family===state.family&&row[risk]!==null).map(row=>({...row,coveragePct:row.coverage*100,riskPct:(row[risk] as number)*100}));
   const select=(row:CurvePoint)=>update({thresholdA:row.threshold.A,thresholdB:row.threshold.B});
   const family=(value:Family)=>{const q=value==='M'?{A:common[state.model],B:common[state.model]}:presets[state.model];update({family:value,thresholdA:q.A,thresholdB:q.B});};
@@ -32,9 +31,9 @@ export default function ThresholdExplorer({state,update}:Props){
     <div className="control-row"><div className="segmented" role="group" aria-label="임계값 정책 유형"><button aria-pressed={state.family==='M'} onClick={()=>family('M')}>M · 공통 임계값</button><button aria-pressed={state.family==='D'} onClick={()=>family('D')}>D · 라벨별 임계값</button></div><button className="quiet-button" onClick={()=>{update({family:'D',thresholdA:presets[state.model].A,thresholdB:presets[state.model].B});}}>실험 정책으로 복원</button></div>
     <div className="threshold-controls">{(state.family==='M'?['A']:['A','B']).map(raw=>{
       const label=raw as 'A'|'B';const value=label==='A'?state.thresholdA:state.thresholdB;const name=state.family==='M'?'A/B 공통':label==='A'?'Yes (A)':'No (B)';
-      return <div className="threshold-control" key={label}><div><label htmlFor={`range-${label}`}>{name} 임계값</label><output htmlFor={`range-${label}`}>{value}</output></div><input id={`range-${label}`} aria-label={`${name} 임계값`} type="range" min="0" max="12" step="1" value={thresholds.indexOf(value)} aria-valuetext={String(value)} onChange={e=>setThreshold(label,Number(e.target.value))}/><select aria-label={`${name} 임계값 값 선택`} value={thresholds.indexOf(value)} onChange={e=>setThreshold(label,Number(e.target.value))}>{thresholds.map((v,index)=><option key={v} value={index}>{v}</option>)}</select></div>;
+      return <div className="threshold-control" key={label}><div><label htmlFor={`range-${label}`}>{name} 임계값</label><output htmlFor={`range-${label}`}>{value}</output></div><input id={`range-${label}`} aria-label={`${name} 임계값`} type="range" min="0" max="12" step="1" value={thresholds.indexOf(value)} aria-valuetext={String(value)} onChange={e=>setThreshold(label,Number(e.target.value))}/><select aria-label={`${name} 임계값 선택`} value={thresholds.indexOf(value)} onChange={e=>setThreshold(label,Number(e.target.value))}>{thresholds.map((v,index)=><option key={v} value={index}>{v}</option>)}</select></div>;
     })}</div>
-    <div className="curve-summary" aria-live="polite"><div><span>즉시 반환율</span><strong>{point?pct(point.coverage):'기록 없음'}</strong><small>{point?`${Math.round(point.coverage*1000)} / 1,000`:''}</small></div><div><span>일반 생성 불일치율</span><strong className={point?.O_risk===null?'empty-value':''}>{point?pct(point.O_risk):'기록 없음'}</strong><small>즉시 반환 기준</small></div><div><span>규칙 오류율</span><strong className={point?.gold_risk===null?'empty-value':''}>{point?pct(point.gold_risk):'기록 없음'}</strong><small>즉시 반환 기준</small></div></div>
+    <div className="curve-summary" aria-live="polite"><div><span>즉시 반환율</span><strong>{point?pct(point.coverage):'—'}</strong><small>{point?`${Math.round(point.coverage*1000)} / 1,000`:''}</small></div><div><span>반환 중 일반 생성 불일치율</span><strong className={point?.O_risk==null?'empty-value':''}>{point?.O_risk==null?'—':pct(point.O_risk)}</strong></div><div><span>반환 중 규칙 오류율</span><strong className={point?.gold_risk==null?'empty-value':''}>{point?.gold_risk==null?'—':pct(point.gold_risk)}</strong></div></div>
     <div className="chart-caption"><label className="select-label">세로축<select aria-label="곡선 오류 지표" value={risk} onChange={e=>update({risk:e.target.value as typeof risk})}><option value="O_risk">일반 생성 불일치율</option><option value="gold_risk">규칙 오류율</option></select></label></div>
     <div className="chart-frame curve-chart" role="region" aria-label="임계값별 즉시 반환율과 오류율 그래프">
       <ResponsiveContainer width="100%" height={290}><ScatterChart margin={{top:20,right:24,left:10,bottom:25}} accessibilityLayer>
@@ -46,8 +45,6 @@ export default function ThresholdExplorer({state,update}:Props){
         {point&&point[risk]!==null&&<ReferenceDot x={point.coverage*100} y={(point[risk] as number)*100} r={7} fill="var(--warning)" stroke="var(--surface)" strokeWidth={2} />}
       </ScatterChart></ResponsiveContainer>
     </div>
-    <p className="interpretation" data-testid="threshold-latency">{fixed?<><strong>고정 정책의 실제 지연:</strong> p50 {p.latency.summary.p50.policy_ms.toFixed(1)} ms · p95 {p.latency.summary.p95.policy_ms.toFixed(1)} ms (완료 쌍 {p.latency.n}건).</>:<><strong>해당 임계값 실측 없음.</strong> 지연 추정 없음.</>}</p>
-    <details className="data-details"><summary>관측값</summary><table><caption>{p.name}</caption><tbody><tr><th scope="row">정책 / 임계값 A / B</th><td>{state.family} / {state.thresholdA} / {state.thresholdB}</td></tr><tr><th scope="row">즉시 반환율</th><td>{point?pct(point.coverage):'기록 없음'}</td></tr><tr><th scope="row">일반 생성 불일치율</th><td>{point?pct(point.O_risk):'기록 없음'}</td></tr><tr><th scope="row">규칙 오류율</th><td>{point?pct(point.gold_risk):'기록 없음'}</td></tr></tbody></table></details>
-    <details className="data-details"><summary>해석 기준</summary><p className="small muted">반환 0건의 오류율은 미정의. A/B 선택 점수와 정답 확률은 별개. 임계값 변경은 새 표본 검증이 아님.</p></details>
+    <details className="data-details"><summary>관측값</summary><table><caption>{p.name}</caption><tbody><tr><th scope="row">정책 / 임계값 A / B</th><td>{state.family} / {state.thresholdA} / {state.thresholdB}</td></tr><tr><th scope="row">즉시 반환율</th><td>{point?pct(point.coverage):'—'}</td></tr><tr><th scope="row">반환 중 일반 생성 불일치율</th><td>{point?.O_risk==null?'—':pct(point.O_risk)}</td></tr><tr><th scope="row">반환 중 규칙 오류율</th><td>{point?.gold_risk==null?'—':pct(point.gold_risk)}</td></tr></tbody></table></details>
   </div>;
 }

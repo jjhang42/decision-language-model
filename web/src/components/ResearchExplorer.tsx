@@ -68,7 +68,6 @@ export default function ResearchExplorer() {
       setState(old=>({...old,caseId:''}));
     }
   },[cases,state.caseId,state.model,state.view]);
-  const activeCase=state.caseId?cases?.[state.model].find(x=>x.id===state.caseId):undefined;
   const inspect=(sample:Sample)=>update({view:'flow',caseId:sample.id,route:sample.route,step:sample.route==='fallback'?4:2});
   const share=async()=>{
     const url=`${window.location.origin}${window.location.pathname}?${serializeState(state)}#explore`;
@@ -91,7 +90,7 @@ export default function ResearchExplorer() {
           {views.map(([view])=><Tabs.Content key={view} value={view} className="tab-panel">
             <div key={`${view}-${state.model}`}>
               <Suspense fallback={<p className="loading" role="status">탐색기를 불러오는 중입니다…</p>}>
-                {view==='flow'&&<FlowPlayer state={state} update={update} playing={playing} setPlaying={setPlaying} sample={activeCase} />}
+                {view==='flow'&&<FlowPlayer state={state} update={update} playing={playing} setPlaying={setPlaying} />}
                 {view==='results'&&<ResultsPanel state={state} update={update} />}
                 {view==='thresholds'&&<ThresholdExplorer state={state} update={update} />}
                 {view==='cases'&&<CaseViewer model={state.model} selectedId={state.caseId} samples={cases?.[state.model]||[]} loading={loading} error={error} retry={loadCases} select={id=>update({caseId:id})} inspect={inspect} />}
