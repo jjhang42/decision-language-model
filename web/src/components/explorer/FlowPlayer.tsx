@@ -1,4 +1,3 @@
-import * as m from 'motion/react-m';
 import { labelText, policy } from '../../lib/research-data';
 import type { ExplorerState, Sample } from '../../lib/research-types';
 interface Props { state:ExplorerState;update:(p:Partial<ExplorerState>)=>void;playing:boolean;setPlaying:(v:boolean)=>void;sample?:Sample }
@@ -21,10 +20,10 @@ export default function FlowPlayer({state,update,playing,setPlaying,sample}:Prop
     </div><p className="small muted">고정 문턱 A {p.threshold.A} / B {p.threshold.B}</p></div>
     <ol className="flow-track" aria-label="판정 처리 단계">
       {steps.map(([label],index)=><li key={index}>
-        <m.button className={state.step===index?'flow-node active':'flow-node'} aria-current={state.step===index?'step':undefined} onClick={()=>update({step:index})} animate={{backgroundColor:state.step===index?'#183e36':'#fff'}} transition={{duration:0.15}}>
+        <button className={state.step===index?'flow-node active':'flow-node'} aria-current={state.step===index?'step':undefined} onClick={()=>update({step:index})}>
           <span className="node-number">0{index+1}</span><strong>{label}</strong>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg>
-        </m.button>
+        </button>
       </li>)}
     </ol>
     <div className="flow-description" aria-live="polite"><span className="step-index">0{state.step+1} / 06</span><div><h4>{steps[state.step][0]}</h4><p>{steps[state.step][1]}</p></div></div>

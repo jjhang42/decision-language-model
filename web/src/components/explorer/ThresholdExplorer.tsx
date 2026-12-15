@@ -37,14 +37,14 @@ export default function ThresholdExplorer({state,update}:Props){
     })}</div>
     <div className="curve-summary" aria-live="polite"><div><span>즉시 반환율</span><strong>{point?pct(point.coverage):'기록 없음'}</strong><small>{point?`${Math.round(point.coverage*1000)} / 1,000문항`:''}</small></div><div><span>일반 생성 불일치율</span><strong className={point?.O_risk===null?'empty-value':''}>{point?pct(point.O_risk):'기록 없음'}</strong><small>즉시 반환한 문항 중</small></div><div><span>규칙 오류율</span><strong className={point?.gold_risk===null?'empty-value':''}>{point?pct(point.gold_risk):'기록 없음'}</strong><small>즉시 반환한 문항 중</small></div></div>
     <div className="chart-caption"><strong>{state.family==='M'?'13개 공통 문턱의 관측 곡선':'169개 라벨별 문턱 조합의 관측점'}</strong><label className="select-label">세로축<select aria-label="곡선 오류 지표" value={risk} onChange={e=>update({risk:e.target.value as typeof risk})}><option value="O_risk">일반 생성 불일치율</option><option value="gold_risk">규칙 오류율</option></select></label></div>
-    <div className="chart-frame curve-chart" aria-label="문턱별 즉시 반환율과 오류율 그래프">
+    <div className="chart-frame curve-chart" role="region" aria-label="문턱별 즉시 반환율과 오류율 그래프">
       <ResponsiveContainer width="100%" height={290}><ScatterChart margin={{top:20,right:24,left:10,bottom:25}} accessibilityLayer>
-        <CartesianGrid stroke="#e2e7e1"/>
-        <XAxis type="number" dataKey="coveragePct" domain={[0,100]} ticks={[0,25,50,75,100]} name="즉시 반환율" unit="%" tick={{fontSize:11}} label={{value:'즉시 반환율 (%)',position:'bottom',offset:5}}/>
-        <YAxis type="number" dataKey="riskPct" domain={[0,100]} ticks={[0,25,50,75,100]} name={risk==='O_risk'?'일반 생성 불일치율':'규칙 오류율'} unit="%" tick={{fontSize:11}} width={56}/>
-        <Tooltip formatter={value=>`${Number(value).toFixed(2)}%`} contentStyle={{borderRadius:8,fontSize:13}}/>
-        <Scatter name="저장된 관측점" data={points} fill="#688e7c" line={state.family==='M'?{stroke:'#688e7c',strokeWidth:1.5}:false} lineType="joint" isAnimationActive={false} onClick={row=>{const selected=(row as unknown as {payload:CurvePoint}).payload;if(selected?.threshold)select(selected);}}/>
-        {point&&point[risk]!==null&&<ReferenceDot x={point.coverage*100} y={(point[risk] as number)*100} r={7} fill="#b64e2e" stroke="#fff" strokeWidth={2} />}
+        <CartesianGrid stroke="var(--line)"/>
+        <XAxis type="number" dataKey="coveragePct" domain={[0,100]} ticks={[0,25,50,75,100]} name="즉시 반환율" unit="%" tick={{fontSize:12,fill:'var(--muted)'}} axisLine={false} tickLine={false} label={{value:'즉시 반환율 (%)',position:'bottom',offset:5}}/>
+        <YAxis type="number" dataKey="riskPct" domain={[0,100]} ticks={[0,25,50,75,100]} name={risk==='O_risk'?'일반 생성 불일치율':'규칙 오류율'} unit="%" tick={{fontSize:12,fill:'var(--muted)'}} axisLine={false} tickLine={false} width={56}/>
+        <Tooltip formatter={value=>`${Number(value).toFixed(2)}%`} contentStyle={{borderRadius:12,border:'1px solid var(--line)',background:'var(--surface)',color:'var(--ink)',fontSize:14}} itemStyle={{color:'var(--ink)'}}/>
+        <Scatter name="저장된 관측점" data={points} fill="var(--accent)" line={state.family==='M'?{stroke:'var(--accent)',strokeWidth:1.5}:false} lineType="joint" isAnimationActive={false} onClick={row=>{const selected=(row as unknown as {payload:CurvePoint}).payload;if(selected?.threshold)select(selected);}}/>
+        {point&&point[risk]!==null&&<ReferenceDot x={point.coverage*100} y={(point[risk] as number)*100} r={7} fill="var(--warning)" stroke="var(--surface)" strokeWidth={2} />}
       </ScatterChart></ResponsiveContainer>
     </div>
     <p className="small muted">가로·세로축 단위 % · 점을 누르거나 위 문턱 컨트롤로 선택할 수 있습니다. 0건 반환 조합의 오류율은 정의되지 않아 점을 그리지 않습니다.</p>

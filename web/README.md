@@ -4,6 +4,8 @@ Astro·React·TypeScript 기반 연구 랜딩페이지입니다. 초록·인트�
 
 공개 주소: https://jjhang42.github.io/decision-language-model/
 
+현재 화면은 제목 중심의 위계와 넓은 여백, 분할 컨트롤, 시스템 라이트·다크 테마를 적용합니다. 디자인과 최종 검증 결과는 [DESIGN_REFACTOR.md](DESIGN_REFACTOR.md)에 기록했습니다. 색상·표면·글꼴은 `src/styles/tokens.css`에서 조정합니다.
+
 ## 개발
 
 Node 24와 호환 npm을 사용합니다. 잠금 파일을 포함하며, 빌드에는 GPU나 원래 연구 폴더가 필요하지 않습니다.

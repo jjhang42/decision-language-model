@@ -114,3 +114,33 @@ test('restores explorer after refreshing below an expanded introduction',async({
  await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.999');
  await expect(page.getByRole('button',{name:'GPT-OSS 20B',exact:true})).toHaveAttribute('aria-pressed','true');
 });
+
+test('keeps light and dark appearances readable across every explorer panel',async({page})=>{
+ for(const colorScheme of ['light','dark'] as const){
+  await page.emulateMedia({colorScheme});
+  await page.getByRole('link',{name:'fsat decision language model 처음으로',exact:true}).click();
+  const hero=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+  expect(hero.violations).toEqual([]);
+  await explorer(page);
+  expect(await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(colorScheme==='dark'?'rgb(17, 17, 19)':'rgb(255, 255, 255)');
+  for(const name of ['작동 방식','지연·품질 비교','문턱 탐색','저장 사례']){
+   await page.getByRole('tab',{name,exact:true}).click();
+   await expect(page.locator('.tab-panel[data-state="active"] h3')).toBeVisible();
+   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+   expect(result.violations).toEqual([]);
+  }
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('keeps primary touch controls large and theme changes preserve selection',async({page})=>{
+ await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:true}).click();
+ await page.getByRole('combobox',{name:'Yes (A) 문턱 값 선택',exact:true}).selectOption('12');
+ await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+ await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.999');
+ await page.emulateMedia({colorScheme:'light'});
+ for(const control of await page.locator('.model-switch button,.explorer-tabs button,.threshold-controls select,.threshold-controls input').all()){
+  expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+ }
+ await expect(page.getByRole('tab',{name:'문턱 탐색',exact:true})).toHaveAttribute('data-state','active');
+});

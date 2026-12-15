@@ -13,22 +13,22 @@ export default function ResultsPanel({state,update}:Props){
   const latency=p.latency.summary[state.metric];
   const routeNames={A:'전체 투영+생성',B:'전체 투영+조립',C:'두 행 투영+조립'};
   const rows=isPolicy?[
-    {name:'일반 생성 O',value:latency.reference_ms,color:'#a2aaa6'},
-    {name:'선택적 정책 D',value:latency.policy_ms,color:'#286454'},
-  ]:(['A','B','C'] as const).map(route=>({name:`${route} · ${routeNames[route]}`,value:state.metric==='mean'?a.routes[route].mean_ms:a.routes[route].complete_p50_p95_ms[state.metric==='p50'?0:1],color:route==='A'?'#a2aaa6':route==='B'?'#628b7c':'#286454'}));
+    {name:'일반 생성 O',value:latency.reference_ms,color:'var(--chart-muted)'},
+    {name:'선택적 정책 D',value:latency.policy_ms,color:'var(--accent)'},
+  ]:(['A','B','C'] as const).map(route=>({name:`${route} · ${routeNames[route]}`,value:state.metric==='mean'?a.routes[route].mean_ms:a.routes[route].complete_p50_p95_ms[state.metric==='p50'?0:1],color:route==='A'?'var(--chart-muted)':route==='B'?'var(--chart-secondary)':'var(--accent)'}));
   return <div>
     <div className="panel-heading"><div><p className="eyebrow">MEASURED RESULTS</p><h3>같은 모델 안에서,<br className="mobile-break"/> 무엇이 달라졌을까?</h3></div><span className="badge">실측 기록</span></div>
     <div className="control-row"><div className="segmented" role="group" aria-label="실험 선택"><button aria-pressed={!isPolicy} onClick={()=>update({experiment:'ablation'})}>실험 1 · 비용 분리</button><button aria-pressed={isPolicy} onClick={()=>update({experiment:'policy'})}>실험 2 · 선택적 전환</button></div>
     <label className="select-label">지연 지표<select aria-label="지연 지표" value={state.metric} onChange={e=>update({metric:e.target.value as Metric})}>{Object.entries(metricLabel).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label></div>
     <div className="chart-caption"><strong>{p.name} · {metricLabel[state.metric]}</strong><label className="checkbox-label"><input type="checkbox" checked={log} onChange={e=>setLog(e.target.checked)}/> 로그 축</label></div>
-    <div className="chart-frame" aria-label={`${p.name} ${isPolicy?'일반 생성과 정책':'세 경로'} ${metricLabel[state.metric]} 지연 그래프`}>
+    <div className="chart-frame" role="region" aria-label={`${p.name} ${isPolicy?'일반 생성과 정책':'세 경로'} ${metricLabel[state.metric]} 지연 그래프`}>
       <ResponsiveContainer width="100%" height={290}>
         <BarChart data={rows} margin={{top:15,right:15,left:8,bottom:12}} accessibilityLayer>
-          <CartesianGrid vertical={false} stroke="#e4e7e2"/>
-          <XAxis dataKey="name" tick={{fontSize:11,fill:'#4e5c55'}} interval={0} axisLine={false} tickLine={false}/>
-          <YAxis scale={log?'log':'linear'} domain={log?[1,'auto']:[0,'auto']} tick={{fontSize:11}} width={66} tickFormatter={v=>number(Number(v),0)} label={{value:'ms',position:'insideTopLeft',offset:0}}/>
-          <Tooltip cursor={{fill:'#eef1ec'}} formatter={value=>[`${number(Number(value),2)} ms`,'지연']} contentStyle={{borderRadius:8,border:'1px solid #d8dfd8',fontSize:13}}/>
-          <Bar dataKey="value" name="지연" maxBarSize={110} radius={[4,4,0,0]} isAnimationActive={false} shape={(props:unknown)=>{const {payload,...shape}=props as RectangleProps & {payload:{color:string}};return <Rectangle {...shape} fill={payload?.color||'#286454'}/>;}} />
+          <CartesianGrid vertical={false} stroke="var(--line)"/>
+          <XAxis dataKey="name" tick={{fontSize:12,fill:'var(--muted)'}} interval={0} axisLine={false} tickLine={false}/>
+          <YAxis scale={log?'log':'linear'} domain={log?[1,'auto']:[0,'auto']} tick={{fontSize:12,fill:'var(--muted)'}} axisLine={false} tickLine={false} width={66} tickFormatter={v=>number(Number(v),0)} label={{value:'ms',position:'insideTopLeft',offset:0}}/>
+          <Tooltip cursor={{fill:'var(--surface-raised)'}} formatter={value=>[`${number(Number(value),2)} ms`,'지연']} contentStyle={{borderRadius:12,border:'1px solid var(--line)',background:'var(--surface)',color:'var(--ink)',fontSize:14}} itemStyle={{color:'var(--ink)'}}/>
+          <Bar dataKey="value" name="지연" maxBarSize={110} radius={[8,8,0,0]} isAnimationActive={false} shape={(props:unknown)=>{const {payload,...shape}=props as RectangleProps & {payload:{color:string}};return <Rectangle {...shape} fill={payload?.color||'var(--accent)'}/>;}} />
         </BarChart>
       </ResponsiveContainer>
     </div>
