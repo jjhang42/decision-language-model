@@ -21,12 +21,12 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
     <header class="site-header">
-      <div class="header-inner"><a class="brand" href="#top" aria-label="fsat decision language model 처음으로">fsat<span>Research</span></a>
+      <div class="header-inner"><a class="brand" href="#top" aria-label="fsat decision language model 처음으로">fsat</a>
       <nav aria-label="본문 목차"><a href="#abstract">초록</a><a href="#introduction">배경</a><a href="#explore">탐색</a><a href="#resources">자료</a></nav>
       <a class="repo-link" href="https://github.com/jjhang42/decision-language-model">GitHub <span aria-hidden="true">↗</span></a></div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
-    <footer class="site-footer wrap"><p>fsat decision language model <span>가칭 · 1차 연구 보고서</span></p><a href="#top">처음으로 ↑</a></footer>
+    <footer class="site-footer wrap"><a href="#top">처음으로 ↑</a></footer>
     <script>
       // An expanded introduction changes the saved scroll offset. Honor the
       // shared anchor after native restoration so the visible island can load.
