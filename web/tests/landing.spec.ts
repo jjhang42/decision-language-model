@@ -1,0 +1,105 @@
+import { test,expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+const errors=new Map<import('@playwright/test').Page,string[]>();
+test.beforeEach(async({page})=>{const list:string[]=[];errors.set(page,list);page.on('pageerror',error=>list.push(error.message));await page.goto('./');});
+test.afterEach(async({page})=>{expect(errors.get(page)||[]).toEqual([]);errors.delete(page);});
+async function explorer(page:import('@playwright/test').Page){await page.getByRole('link',{name:'작동 방식 탐색',exact:false}).click();await expect(page.locator('.explorer')).toHaveAttribute('data-ready','true');}
+
+test('renders complete manuscript and responsive public resources',async({page})=>{
+ await expect(page.getByRole('heading',{level:1})).toContainText('fsat decision');
+ await expect(page.locator('#abstract')).toContainText('52.10~57.34%');
+ await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();
+ await expect(page.locator('.original-intro')).toContainText('뵘–야코피니');
+ await expect(page.locator('.original-intro .footnotes')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ const response=await page.request.get('data/summary.json');expect(response.status()).toBe(200);
+});
+test('plays and interrupts the explanation without stale steps',async({page})=>{
+ await explorer(page);await page.getByRole('button',{name:'일반 생성 전환',exact:true}).click();
+ await page.getByRole('button',{name:'처리 경로 재생',exact:true}).click();
+ await expect(page.locator('.flow-description')).toContainText('본문 층 처리',{timeout:4000});
+ await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
+ await expect(page.getByRole('button',{name:'처리 경로 재생',exact:true})).toBeVisible();
+ await expect(page.locator('.step-index')).toHaveText('01 / 06');
+});
+test('keeps quality denominators and incomplete requests visible',async({page})=>{
+ await explorer(page);await page.getByRole('tab',{name:'지연·품질 비교',exact:false}).click();
+ await page.getByRole('button',{name:'실험 2 · 선택적 전환',exact:true}).click();
+ await expect(page.getByRole('region',{name:'정책 품질 표',exact:true})).toContainText('958 / 1,000');
+ await expect(page.getByRole('region',{name:'정책 품질 표',exact:true})).toContainText('999 / 1,000');
+ await page.getByRole('combobox',{name:'지연 지표',exact:true}).selectOption('p95');
+ await expect(page.locator('.result-highlight')).toContainText('3.88%');
+ await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
+ await expect(page.locator('.result-highlight')).toContainText('32.31%');
+});
+test('explores exact threshold grid, zero coverage and restores measured preset',async({page})=>{
+ await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
+ await expect(page.getByTestId('threshold-latency')).toContainText('고정 정책의 실제 지연');
+ await page.getByRole('combobox',{name:'Yes (A) 문턱 값 선택',exact:true}).selectOption('12');
+ await page.getByRole('combobox',{name:'No (B) 문턱 값 선택',exact:true}).selectOption('12');
+ await expect(page.locator('.curve-summary')).toContainText('0.00%');
+ await expect(page.locator('.curve-summary')).toContainText('반환 문항 없음');
+ await expect(page.getByTestId('threshold-latency')).toContainText('해당 문턱 실측 없음');
+ await page.getByRole('button',{name:'실험 정책으로 복원',exact:true}).click();
+ await expect(page.locator('.curve-summary')).toContainText('45.20%');
+ await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
+ await expect(page.locator('.curve-summary')).toContainText('80.50%');
+ await page.getByRole('button',{name:'M · 공통 문턱',exact:true}).click();
+ await expect(page.getByRole('slider',{name:'A/B 공통 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.975');
+});
+test('selects real cases and explains an incomplete output',async({page})=>{
+ await explorer(page);await page.getByRole('tab',{name:'저장 사례',exact:false}).click();
+ await page.getByRole('button',{name:/sp-0799/}).click();
+ await expect(page.locator('.json-output')).toContainText('미완료 · JSON 미반환');
+ await page.getByRole('button',{name:'처리 경로에서 비교',exact:false}).click();
+ await expect(page.getByRole('tab',{name:'작동 방식',exact:false})).toHaveAttribute('data-state','active');
+ await expect(page.locator('.sample-note')).toContainText('sp-0799');
+});
+test('recovers case loading failure',async({page})=>{
+ let first=true;await page.route('**/data/examples.json',route=>{if(first){first=false;return route.fulfill({status:503,body:'unavailable'});}return route.continue();});
+ await explorer(page);await page.getByRole('tab',{name:'저장 사례',exact:false}).click();
+ await expect(page.getByRole('alert')).toContainText('불러오지 못했습니다');
+ await page.getByRole('button',{name:'다시 불러오기',exact:true}).click();
+ await expect(page.locator('.case-detail')).toBeVisible();
+});
+test('restores share state, validates query and survives refresh',async({page})=>{
+ await page.goto('./?model=gpt&view=thresholds&family=D&a=0.55&b=0.975&metric=p95#explore');
+ await expect(page.locator('.explorer')).toHaveAttribute('data-ready','true');
+ await expect(page.locator('.curve-summary')).toContainText('80.50%');
+ await page.reload();await expect(page.locator('.curve-summary')).toContainText('80.50%');
+ await page.goto('./?model=invalid&view=unknown&a=NaN&step=999#explore');
+ await expect(page.locator('.step-index')).toHaveText('01 / 06');
+ await expect(page.getByRole('button',{name:'Qwen3.5-2B',exact:true})).toHaveAttribute('aria-pressed','true');
+});
+test('supports keyboard and reduced motion, with no critical accessibility violations',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await explorer(page);
+ await page.getByRole('tab',{name:'작동 방식',exact:false}).focus();
+ await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'지연·품질 비교',exact:false})).toBeFocused();
+ const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+ expect(results.violations).toEqual([]);
+});
+test('retains paper and fallback results without JavaScript',async({browser})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
+ await page.goto('http://127.0.0.1:4321/decision-language-model/');
+ await expect(page.locator('#abstract')).toContainText('본 연구는');
+ await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();await expect(page.locator('.original-intro')).toContainText('이번 연구는 네 가지');
+ await page.getByText('전체 정책의 기본 결과표',{exact:true}).click();await expect(page.locator('.baseline-table')).toContainText('958');
+ await context.close();
+});
+test('selects an observed graph point and shares the matching state',async({page})=>{
+ await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
+ await page.locator('.recharts-scatter-symbol').first().click();
+ await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.55');
+ await expect(page.getByRole('slider',{name:'No (B) 문턱',exact:true})).toHaveAttribute('aria-valuetext','0.55');
+ await page.getByRole('combobox',{name:'곡선 오류 지표',exact:true}).selectOption('gold_risk');
+ await page.getByRole('button',{name:'현재 보기 공유',exact:false}).click();
+ await expect(page.locator('.explorer-status')).toContainText(/복사|링크/);
+ expect(new URL(page.url()).searchParams.get('risk')).toBe('gold_risk');
+ await page.reload();await expect(page.getByRole('combobox',{name:'곡선 오류 지표',exact:true})).toHaveValue('gold_risk');
+});
+test('supports enlarged text without document overflow',async({page})=>{
+ await page.addStyleTag({content:'html{font-size:200% !important}'});
+ await explorer(page);await page.getByRole('tab',{name:'문턱 탐색',exact:false}).click();
+ await expect(page.getByRole('slider',{name:'Yes (A) 문턱',exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
