@@ -81,7 +81,7 @@ export default function ResearchExplorer() {
         <div className="model-switch" role="group" aria-label="모델 선택">
           {(['qwen','gpt'] as const).map(model=><button key={model} aria-pressed={state.model===model} onClick={()=>{setState(old=>switchModel(old,model));setPlaying(false);setShareStatus('');}}>{policy[model].name}</button>)}
         </div>
-        <button className="share-button" onClick={share}>현재 보기 공유 <span aria-hidden="true">↗</span></button>
+        <button className="share-button" aria-label="현재 보기 공유" onClick={share}>공유 <span aria-hidden="true">↗</span></button>
       </div>
       <Tabs.Root value={state.view} onValueChange={value=>update({view:value as View})}>
         <Tabs.List className="explorer-tabs" aria-label="연구 탐색 탭">
