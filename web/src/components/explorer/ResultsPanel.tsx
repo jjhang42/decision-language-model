@@ -17,7 +17,7 @@ export default function ResultsPanel({state,update}:Props){
     {name:'선택적 정책 D',value:latency.policy_ms,color:'var(--accent)'},
   ]:(['A','B','C'] as const).map(route=>({name:`${route} · ${routeNames[route]}`,value:state.metric==='mean'?a.routes[route].mean_ms:a.routes[route].complete_p50_p95_ms[state.metric==='p50'?0:1],color:route==='A'?'var(--chart-muted)':route==='B'?'var(--chart-secondary)':'var(--accent)'}));
   return <div>
-    <div className="panel-heading"><div><p className="eyebrow">MEASURED RESULTS</p><h3>같은 모델 안에서,<br className="mobile-break"/> 무엇이 달라졌을까?</h3></div><span className="badge">실측 기록</span></div>
+    <div className="panel-heading"><div><p className="eyebrow">MEASURED RESULTS</p><h3>지연 및 판단 품질 비교</h3></div><span className="badge">실측 기록</span></div>
     <div className="control-row"><div className="segmented" role="group" aria-label="실험 선택"><button aria-pressed={!isPolicy} onClick={()=>update({experiment:'ablation'})}>실험 1 · 비용 분리</button><button aria-pressed={isPolicy} onClick={()=>update({experiment:'policy'})}>실험 2 · 선택적 전환</button></div>
     <label className="select-label">지연 지표<select aria-label="지연 지표" value={state.metric} onChange={e=>update({metric:e.target.value as Metric})}>{Object.entries(metricLabel).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label></div>
     <div className="chart-caption"><strong>{p.name} · {metricLabel[state.metric]}</strong><label className="checkbox-label"><input type="checkbox" checked={log} onChange={e=>setLog(e.target.checked)}/> 로그 축</label></div>
