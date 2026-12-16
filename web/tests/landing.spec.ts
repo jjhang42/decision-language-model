@@ -12,6 +12,9 @@ test('reads the manuscript and retains the four research questions',async({page}
  await expect(page.locator('.original-intro')).toContainText('뵘–야코피니');
  await expect(page.locator('.original-intro .footnotes')).toBeVisible();
  const response=await page.request.get('data/summary.json');expect(response.status()).toBe(200);
+ await expect(page.locator('#resources .resource-links a')).toHaveCount(2);
+ await expect(page.getByRole('link',{name:'보고서',exact:true})).toHaveAttribute('href',/assets\/report\.pdf$/);
+ await expect(page.getByRole('link',{name:'코드',exact:true})).toHaveAttribute('href','https://github.com/jjhang42/decision-language-model');
 });
 
 test('shows four original figures with no explorer controls',async({page})=>{
