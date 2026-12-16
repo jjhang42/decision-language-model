@@ -68,7 +68,7 @@ export default function ResearchExplorer() {
       setState(old=>({...old,caseId:''}));
     }
   },[cases,state.caseId,state.model,state.view]);
-  const inspect=(sample:Sample)=>update({view:'flow',caseId:sample.id,route:sample.route,step:sample.route==='fallback'?4:2});
+  const inspect=(sample:Sample)=>update({view:'results',experiment:'policy',caseId:sample.id});
   const share=async()=>{
     const url=`${window.location.origin}${window.location.pathname}?${serializeState(state)}#explore`;
     setShareLink(url);

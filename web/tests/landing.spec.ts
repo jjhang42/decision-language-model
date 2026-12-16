@@ -46,13 +46,34 @@ test('explores exact threshold grid, zero coverage and restores measured preset'
  await page.getByRole('button',{name:'M · 공통 임계값',exact:true}).click();
  await expect(page.getByRole('slider',{name:'A/B 공통 임계값',exact:true})).toHaveAttribute('aria-valuetext','0.975');
 });
-test('selects real cases and explains an incomplete output',async({page})=>{
+test('selects a real case and opens its measured experiment',async({page})=>{
  await explorer(page);await page.getByRole('tab',{name:'저장 사례',exact:false}).click();
  await page.getByRole('button',{name:/sp-0799/}).click();
  await expect(page.locator('.json-output')).toContainText('미완료 · JSON 미반환');
- await page.getByRole('button',{name:'처리 경로 보기',exact:false}).click();
- await expect(page.getByRole('tab',{name:'작동 방식',exact:false})).toHaveAttribute('data-state','active');
- await expect(page.locator('.flow-track button[aria-current="step"]')).toHaveText('일반 생성 전환');
+ await page.getByRole('button',{name:'실험 보기',exact:true}).click();
+ await expect(page.getByRole('tab',{name:'지연·품질 비교',exact:true})).toHaveAttribute('data-state','active');
+ await expect(page.getByRole('button',{name:'실험 2 · 선택적 전환',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(page.getByRole('region',{name:'정책 품질 표',exact:true})).toContainText('999 / 1,000');
+ await page.getByRole('tab',{name:'저장 사례',exact:true}).click();
+ await expect(page.getByRole('button',{name:/sp-0799/})).toHaveAttribute('aria-pressed','true');
+});
+
+test('compares manuscript conditions with the matching measured latency',async({page})=>{
+ await explorer(page);await page.getByRole('tab',{name:'지연·품질 비교',exact:true}).click();
+ await page.getByText('수치 표',{exact:true}).click();
+ const table=page.getByRole('region',{name:'지연 그래프 수치 표',exact:true});
+ await expect(table.getByRole('columnheader')).toHaveText(['실험 조건','로짓 계산','응답 완성','지연 (ms)']);
+ const rows=table.getByRole('row');
+ await expect(rows.nth(1).getByRole('rowheader')).toHaveText('①');
+ await expect(rows.nth(1).getByRole('cell')).toHaveText(['전체 어휘','선택 라벨 입력 후 생성','183.57']);
+ await expect(rows.nth(2).getByRole('cell')).toHaveText(['전체 어휘','JSON 조립','87.93']);
+ await expect(rows.nth(3).getByRole('cell')).toHaveText(['A/B 두 토큰','JSON 조립','86.91']);
+ await page.getByRole('button',{name:'GPT-OSS 20B',exact:true}).click();
+ await page.getByText('수치 표',{exact:true}).click();
+ await expect(rows.nth(1).getByRole('cell')).toHaveText(['전체 어휘','선택 라벨 입력 후 생성','229.35']);
+ await expect(rows.nth(2).getByRole('cell')).toHaveText(['전체 어휘','JSON 조립','97.83']);
+ await expect(rows.nth(3).getByRole('cell')).toHaveText(['A/B 두 토큰','JSON 조립','96.67']);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('recovers case loading failure',async({page})=>{
  let first=true;await page.route('**/data/examples.json',route=>{if(first){first=false;return route.fulfill({status:503,body:'unavailable'});}return route.continue();});

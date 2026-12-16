@@ -14,7 +14,7 @@ export default function CaseViewer({model,selectedId,samples,loading,error,retry
       <p className="score-line">선택 점수 <strong>{sample.score?.toFixed(4)??'없음'}</strong></p>
       <dl className="case-decisions">{([['빠른 판독',sample.fastLabel],['원래 일반 생성',sample.reference],['최종 정책',sample.decision],['규칙 정답',sample.gold]] as const).map(([label,value])=><div key={label}><dt>{label}</dt><dd className={value===sample.gold?'correct':'different'}>{labelText(value)}</dd></div>)}</dl>
       <div className="json-output"><span>JSON</span><code>{sample.complete?JSON.stringify({decision:sample.decision}):'미완료 · JSON 미반환'}</code></div>
-      <button className="solid-button" aria-label="처리 경로 보기" onClick={()=>inspect(sample)}>경로 보기 <span aria-hidden="true">→</span></button>
+      <button className="solid-button" onClick={()=>inspect(sample)}>실험 보기 <span aria-hidden="true">→</span></button>
       <details className="data-details"><summary>입력·기준</summary><p className="original-state" lang="en">{sample.state}</p><p className="small muted">{sample.stratum[1]==='distributed'?'분산':'직접'} 표현 · 임계값 A {policy[model].threshold.A} / B {policy[model].threshold.B}</p></details>
     </div></div>
   </div>;
