@@ -1,0 +1,19 @@
+{
+  "qwen": {
+    "model_id": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "thresholds": {"A": 0.8, "B": 0.65},
+    "attention": "sdpa",
+    "stop_ids": [248044, 248046],
+    "quantization": null
+  },
+  "gpt": {
+    "model_id": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "thresholds": {"A": 0.55, "B": 0.975},
+    "attention": "eager",
+    "stop_ids": [199999, 200002, 200012],
+    "quantization": "native MXFP4",
+    "prompt_date": "2026-12-11"
+  }
+}

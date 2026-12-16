@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+transformers==5.17.0
+accelerate==1.15.0
+safetensors==0.8.0
+kernels==0.16.0
+triton-windows==3.6.0.post26; sys_platform == "win32"
