@@ -3,15 +3,14 @@
     <h1 id="title" lang="en">fsat decision<br />language model<span class="title-period">.</span></h1>
     <div class="hero-actions"><a class="solid-button" href="#abstract">READ <span aria-hidden="true">↓</span></a></div>
   </div>
-  <figure class="hero-figure">
-    <figcaption><h2>처리 경로</h2></figcaption>
-    <div class="decision-diagram" role="group" aria-label="로짓 판독 후 즉시 반환 또는 일반 생성으로 전환하는 경로">
-      <div class="diagram-node diagram-input"><strong>상황·질문</strong></div>
-      <svg class="diagram-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg>
-      <div class="diagram-node diagram-model"><strong>로짓 판독</strong></div>
-      <svg class="diagram-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5" /></svg>
-      <div class="diagram-paths"><div class="diagram-route immediate"><strong>즉시 반환</strong></div><div class="diagram-route fallback"><strong>일반 생성</strong></div></div>
-    </div>
-  </figure>
+  <section class="hero-questions" aria-labelledby="questions-title">
+    <h2 id="questions-title">연구 질문</h2>
+    <ul class="research-questions" role="list">
+      <li>추가 학습 없이 구현 가능한가?</li>
+      <li>판단 시간을 얼마나 줄일 수 있는가?</li>
+      <li>기존 모델의 판단을 유지하는가?</li>
+      <li>유효한 JSON을 반환하는가?</li>
+    </ul>
+  </section>
 </section>
 

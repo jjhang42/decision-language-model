@@ -35,7 +35,7 @@ nav a[aria-current] { border-bottom-color: var(--ink); }
   .site-header { background: var(--header-surface); backdrop-filter: saturate(140%) blur(12px); }
 }
 
-/* Title, story, then a readable diagram */
+/* Title and four research questions */
 .hero { padding-top: 76px; }
 .hero-copy { max-width: 860px; margin-inline: auto; text-align: center; }
 .hero h1 { font-size: clamp(3rem, 7.3vw, 5.25rem); font-weight: 650; line-height: 1.06; letter-spacing: -.055em; word-break: normal; text-wrap: balance; }
@@ -49,18 +49,10 @@ nav a[aria-current] { border-bottom-color: var(--ink); }
 .text-button { padding-inline: 0; color: var(--accent); }
 .text-button span { font-size: 1.3em; }
 .text-button:hover { text-decoration: underline; }
-.hero-figure { margin-top: 64px; padding: 42px 44px 24px; border-radius: var(--radius-card); background: var(--surface-soft); }
-.hero-figure figcaption { text-align: center; }
-.hero-figure h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.55; }
-.decision-diagram { display: grid; grid-template-columns: 1fr 28px 1.2fr 28px 1.25fr; align-items: center; gap: 20px; padding-block: 36px; }
-.diagram-node { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 96px; padding: 22px 16px; border-radius: 22px; background: var(--surface); }
-.diagram-node strong { font-size: 1.05rem; font-weight: 600; }
-.diagram-arrow { width: 28px; height: 28px; fill: none; stroke: var(--muted); stroke-width: 1.5; }
-.diagram-paths { display: grid; gap: 12px; }
-.diagram-route { display: grid; padding: 16px 22px; border-radius: 18px; background: var(--surface); }
-.diagram-route strong { font-size: 1.15rem; font-weight: 600; }
-.diagram-route.immediate { background: var(--accent-soft); }
-.diagram-route.immediate strong { color: var(--accent); }
+.hero-questions { margin-top: 64px; padding: 42px 44px 44px; border-radius: var(--radius-card); background: var(--surface-soft); }
+.hero-questions h2 { font-size: 1.55rem; font-weight: 600; line-height: 1.55; text-align: center; }
+.research-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 32px 0 0; padding: 0; list-style: none; }
+.research-questions li { padding: 26px 28px; border-radius: 22px; background: var(--surface); font-size: 1.05rem; font-weight: 600; line-height: 1.7; }
 
 /* Reading hierarchy */
 .research-section { padding-block: 88px; scroll-margin-top: 20px; }
@@ -75,9 +67,6 @@ nav a[aria-current] { border-bottom-color: var(--ink); }
 
 #introduction { border-top: 1px solid var(--line-subtle); }
 .intro-summary { margin-left: auto; margin-right: auto; }
-.research-questions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 44px; }
-.research-questions > div { padding: 26px 24px; border-radius: 22px; background: var(--surface-soft); }
-.research-questions h3 { font-size: 1rem; font-weight: 600; line-height: 1.65; }
 summary { cursor: pointer; color: var(--accent); }
 .intro-full { margin-top: 32px; border-block: 1px solid var(--line); }
 .intro-full > summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 72px; padding: 20px 4px; font-size: 1rem; list-style: none; }
@@ -205,10 +194,7 @@ thead { background: var(--surface-soft); }
 
 /* Flexible layouts keep Korean text and controls readable. */
 @media (max-width: 1000px) {
-  .research-questions { grid-template-columns: 1fr 1fr; }
-  .decision-diagram { gap: 12px; grid-template-columns: 1fr 22px 1.1fr 22px 1.2fr; }
-  .hero-figure { padding-inline: 28px; }
-  .diagram-node { padding-inline: 12px; }
+  .hero-questions { padding-inline: 28px; }
   .flow-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flow-node { min-height: 96px; }
   .flow-node strong { min-height: 0; }
@@ -226,23 +212,14 @@ thead { background: var(--surface-soft); }
   .hero { padding-top: 48px; }
   .hero h1 { font-size: clamp(2.5rem, 10.4vw, 4rem); line-height: 1.1; letter-spacing: -.045em; }
   .hero-actions { gap: 22px; margin-top: 24px; }
-  .hero-figure { margin-top: 44px; padding: 28px 20px 20px; border-radius: 24px; }
-  .hero-figure h2 { font-size: 1.25rem; }
-  .decision-diagram { grid-template-columns: 1fr; justify-items: stretch; gap: 12px; padding-block: 26px; }
-  .diagram-node { min-height: 0; padding: 20px; gap: 5px; }
-  .diagram-node strong { font-size: 1rem; }
-  .diagram-arrow { margin-inline: auto; transform: rotate(90deg); width: 24px; height: 24px; }
-  .diagram-paths { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .diagram-route { padding: 16px 12px; }
-  .diagram-route strong { font-size: 1rem; }
-  .diagram-route small { font-size: .75rem; }
+  .hero-questions { margin-top: 44px; padding: 28px 20px 20px; border-radius: 24px; }
+  .hero-questions h2 { font-size: 1.25rem; }
+  .research-questions { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+  .research-questions li { padding: 20px 18px; border-radius: 18px; font-size: 1rem; }
   .research-section { padding-block: 56px; }
   .section-heading { margin-bottom: 28px; }
   .section-heading h2 { font-size: 1.85rem; line-height: 1.5; }
   .prose { font-size: 1rem; line-height: 1.95; }
-  .research-questions { gap: 12px; margin-top: 30px; }
-  .research-questions > div { padding: 22px 18px; border-radius: 18px; }
-  .research-questions h3 { font-size: .95rem; }
   .original-intro { font-size: .95rem; }
   .intro-full > summary { font-size: .95rem; }
   .explorer { border-radius: 22px; }
@@ -301,7 +278,7 @@ thead { background: var(--surface-soft); }
   .mobile-break { display: initial; }
 }
 @media (max-width: 380px) {
-  .research-questions, .case-list { grid-template-columns: 1fr; }
+  .case-list { grid-template-columns: 1fr; }
   .hero-actions { gap: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -316,7 +293,7 @@ thead { background: var(--surface-soft); }
   .segmented button[aria-pressed=true], .model-switch button[aria-pressed=true], .explorer-tabs button[data-state=active] { outline: 1px solid var(--ink); outline-offset: -1px; }
 }
 @media (forced-colors: active) {
-  .solid-button, .quiet-button, .flow-node, .diagram-node, .diagram-route { border: 1px solid ButtonText; }
+  .solid-button, .quiet-button, .flow-node, .research-questions li { border: 1px solid ButtonText; }
   .explorer-tabs button[data-state=active], button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
   .flow-node.active { color: HighlightText; background: Highlight; }
 }
