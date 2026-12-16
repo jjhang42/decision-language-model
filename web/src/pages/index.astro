@@ -11,7 +11,14 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
   <section id="abstract" class="research-section wrap abstract-section" aria-labelledby="abstract-title"><div class="section-heading"><h2 id="abstract-title">연구 개요</h2></div><div class="reading-column prose"><Abstract /></div></section>
   <IntroReader />
   <ResearchFigures />
-  <section id="findings" class="research-section findings-section wrap" aria-labelledby="findings-title"><div class="section-heading"><h2 id="findings-title">결과 및 한계</h2></div><div class="findings-grid"><article><h3>후속 생성 생략</h3><p>p50 52.10–57.34% 감소. 출력 행 축소만으로는 1.15–1.19% 감소.</p></article><article><h3>판정 일치</h3><p>전체 일치율: Qwen 95.8%, GPT-OSS 95.4%. Qwen 즉시 반환 품질 목표 미달. GPT-OSS 분산 Yes 정답률 78.48%.</p></article><article><h3>요청 지연</h3><p>p50 감소: Qwen 11.74%, GPT-OSS 97.01%. p95 감소: 3.88%, 32.31%. 모델별 가장 느린 완료 요청 50건은 모두 일반 생성 전환.</p></article></div></section>
+  <section id="findings" class="research-section findings-section wrap" aria-labelledby="findings-title">
+    <div class="section-heading"><h2 id="findings-title">결과 및 한계</h2></div>
+    <div class="findings-grid">
+      <article><h3>후속 생성 생략</h3><p>p50 52.10–57.34% 감소. 출력 행 축소만으로는 1.15–1.19% 감소.</p></article>
+      <article><h3>판정 일치</h3><p>전체 일반 생성 일치율: Qwen 95.8%, GPT-OSS 95.4%. 즉시 반환 중 일치율: 각각 90.93%, 94.29%. GPT-OSS 분산 근거 Yes 집단의 즉시 반환 중 규칙 정답: 124/158건(78.48%).</p></article>
+      <article><h3>요청 지연</h3><p>p50 감소: Qwen 11.74%, GPT-OSS 97.01%. p95 감소: 3.88%, 32.31%. 모델별 가장 느린 완료 요청 50건은 모두 일반 생성 전환.</p></article>
+    </div>
+  </section>
   <section id="resources" class="research-section resources-section wrap" aria-labelledby="resources-title"><div class="section-heading"><h2 id="resources-title">자료</h2></div><div class="resource-links"><a href="https://github.com/jjhang42/decision-language-model"><strong>소스</strong><span aria-hidden="true">↗</span></a><a href={`${base}data/summary.json`}><strong>실험 집계</strong><span aria-hidden="true">↗</span></a><a href={`${base}data/curves.json`}><strong>임계값별 관측값</strong><span aria-hidden="true">↗</span></a><a href={`${base}data/introduction.md`}><strong>서론 원문</strong><span aria-hidden="true">↗</span></a></div>
   <details class="data-details scope-notes"><summary>실험 범위 및 안내</summary><p>단일 RTX 5080, 배치 1, 가상 은행 거래 규칙 Yes/No 문항에서 평가했습니다. 모델별 커널·정밀도가 다르므로 모델 간 절대 지연 차이를 크기만의 인과 효과로 해석하지 않습니다. 판단 참조는 잠근 판독 기준이며 독립적인 사람 재분류는 수행하지 않았습니다.</p><p>이 페이지는 저장된 실험 결과를 보여 줍니다. 웹사이트 제작에 Codex를 사용했습니다.</p></details></section>
 </ResearchLayout>
