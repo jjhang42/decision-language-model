@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 const errors=new Map<import('@playwright/test').Page,string[]>();
 test.beforeEach(async({page})=>{const list:string[]=[];errors.set(page,list);page.on('pageerror',error=>list.push(error.message));await page.goto('./');});
 test.afterEach(async({page})=>{expect(errors.get(page)||[]).toEqual([]);errors.delete(page);});
-async function explorer(page:import('@playwright/test').Page){await page.getByRole('link',{name:'작동 방식 탐색',exact:false}).click();await expect(page.locator('.explorer')).toHaveAttribute('data-ready','true');}
+async function explorer(page:import('@playwright/test').Page){await page.getByRole('link',{name:'탐색',exact:true}).click();await expect(page.locator('.explorer')).toHaveAttribute('data-ready','true');}
 
 test('renders complete manuscript and responsive public resources',async({page})=>{
  await expect(page.getByRole('heading',{level:1})).toContainText('fsat decision');
