@@ -6,7 +6,7 @@ test.afterEach(async({page})=>{expect(errors.get(page)||[]).toEqual([]);errors.d
 
 test('reads the manuscript and retains the four research questions',async({page})=>{
  await expect(page.getByRole('heading',{level:1})).toContainText('fsat decision');
- await expect(page.getByRole('region',{name:'연구 질문',exact:true}).getByRole('listitem')).toHaveCount(4);
+ await expect(page.getByRole('region',{name:'범용 LLM으로 빠른의사판단모델(jev)를 구현할 수 있을까?',exact:true}).getByRole('listitem')).toHaveCount(4);
  await expect(page.locator('#abstract')).toContainText('52.10~57.34%');
  await page.getByText('인트로덕션 전문 읽기',{exact:true}).click();
  await expect(page.locator('.original-intro')).toContainText('뵘–야코피니');
