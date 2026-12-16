@@ -50,4 +50,17 @@ for(const [path,digest] of Object.entries(meta.sources)){
 }
 const publicText=JSON.stringify({a,p,c,e});
 assert.ok(!/[A-Z]:\\|raw_O|raw_policy|access_token|api_key|<\|channel\|>/i.test(publicText));
-console.log(`Research data verified: denominators, fixed policy, complete grids, source content, cases and public field allowlist. Local source hashes checked: ${checkedSources}.`);
+const figures=await read('src/data/figures.json');
+assert.deepEqual(figures.map(figure=>figure.number),[1,2,3,4]);
+let checkedFigures=0;
+for(const figure of figures){
+  assert.match(figure.file,/^[a-z_]+\.png$/);
+  const bytes=await readFile(resolve(web,'public/figures',figure.file));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),figure.sha256,`Figure changed: ${figure.file}`);
+  assert.equal(bytes.readUInt32BE(16),figure.width);assert.equal(bytes.readUInt32BE(20),figure.height);
+  try {
+    const original=await readFile(resolve(web,'../../paper/figures',figure.file));
+    assert.ok(bytes.equals(original),`Figure differs from manuscript: ${figure.file}`);checkedFigures++;
+  } catch(error) {if(error.code!=='ENOENT')throw error;}
+}
+console.log(`Research data verified: denominators, fixed policy, complete grids, source content, cases and public field allowlist. Local source hashes checked: ${checkedSources}; figures verified: ${figures.length}; local manuscript figures checked: ${checkedFigures}.`);
