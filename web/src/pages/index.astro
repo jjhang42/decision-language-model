@@ -19,7 +19,7 @@ const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <article><h3>요청 지연</h3><p>p50 감소: Qwen 11.74%, GPT-OSS 97.01%. p95 감소: 3.88%, 32.31%. 모델별 가장 느린 완료 요청 50건은 모두 일반 생성 전환.</p></article>
     </div>
   </section>
-  <section id="resources" class="research-section resources-section wrap" aria-labelledby="resources-title"><div class="section-heading"><h2 id="resources-title">자료</h2></div><div class="resource-links"><a href="https://github.com/jjhang42/decision-language-model"><strong>소스</strong><span aria-hidden="true">↗</span></a><a href={`${base}data/summary.json`}><strong>실험 집계</strong><span aria-hidden="true">↗</span></a><a href={`${base}data/curves.json`}><strong>임계값별 관측값</strong><span aria-hidden="true">↗</span></a><a href={`${base}data/introduction.md`}><strong>서론 원문</strong><span aria-hidden="true">↗</span></a></div>
+  <section id="resources" class="research-section resources-section wrap" aria-labelledby="resources-title"><div class="section-heading"><h2 id="resources-title">자료</h2></div><div class="resource-links"><a href={`${base}assets/report.pdf`}><strong>보고서</strong><span aria-hidden="true">↗</span></a><a href="https://github.com/jjhang42/decision-language-model"><strong>코드</strong><span aria-hidden="true">↗</span></a></div>
   <details class="data-details scope-notes"><summary>실험 범위 및 안내</summary><p>단일 RTX 5080, 배치 1, 가상 은행 거래 규칙 Yes/No 문항에서 평가했습니다. 모델별 커널·정밀도가 다르므로 모델 간 절대 지연 차이를 크기만의 인과 효과로 해석하지 않습니다. 판단 참조는 잠근 판독 기준이며 독립적인 사람 재분류는 수행하지 않았습니다.</p><p>이 페이지는 저장된 실험 결과를 보여 줍니다. 웹사이트 제작에 Codex를 사용했습니다.</p></details></section>
 </ResearchLayout>
 
